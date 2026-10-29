@@ -21,6 +21,14 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Get a user-friendly farm name for display, falling back to farmer's name.
+     */
+    public function getDisplayFarmNameAttribute(): string
+    {
+        return $this->farm_name ?: ($this->name."'s Farm");
+    }
+
+    /**
      * The animals owned by the farmer.
      */
     public function animals(): HasMany

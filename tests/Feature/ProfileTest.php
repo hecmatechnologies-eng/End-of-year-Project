@@ -55,6 +55,33 @@ class ProfileTest extends TestCase
         $this->assertNull($user->email_verified_at);
     }
 
+    public function test_a_user_who_registered_without_farm_profile_can_complete_their_profile(): void
+    {
+        $user = User::factory()->create([
+            'farm_name' => null,
+            'district' => null,
+            'village' => null,
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->patch('/profile', [
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => '+256777888999',
+                'farm_name' => 'Arapai Organic Farm',
+                'district' => 'Soroti',
+                'village' => 'Arapai Ward',
+            ]);
+
+        $response->assertSessionHasNoErrors()->assertRedirect('/profile');
+
+        $user->refresh();
+        $this->assertSame('Arapai Organic Farm', $user->farm_name);
+        $this->assertSame('Soroti', $user->district);
+        $this->assertSame('Arapai Ward', $user->village);
+    }
+
     public function test_email_verification_status_is_unchanged_when_the_email_address_is_unchanged(): void
     {
         $user = User::factory()->create();

@@ -6,7 +6,7 @@
                     Good to see you, {{ Auth::user()->name }}
                 </h2>
                 <p class="mt-1 text-sm text-gray-500">
-                    {{ Auth::user()->farm_name }}{{ Auth::user()->district ? ' · '.Auth::user()->district : '' }}
+                    {{ Auth::user()->farm_name ?: 'Farm profile pending' }}{{ Auth::user()->district ? ' · '.Auth::user()->district : '' }}
                 </p>
             </div>
 
@@ -22,6 +22,26 @@
     </x-slot>
 
     <div class="space-y-6">
+        @if (! Auth::user()->farm_name || ! Auth::user()->district)
+            <div class="flex flex-col gap-4 rounded-xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-amber-50 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-start gap-3.5">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-sm">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold text-gray-900">Step 2: Complete your Farm Profile</h3>
+                        <p class="mt-0.5 text-sm text-gray-600">Add your farm name, district, and contact details so other farmers recognize you in the marketplace.</p>
+                    </div>
+                </div>
+
+                <a href="{{ route('profile.edit') }}" class="inline-flex shrink-0 items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition hover:bg-emerald-500">
+                    Complete farm profile &rarr;
+                </a>
+            </div>
+        @endif
+
         <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <x-stat-card label="Animals" :value="$stats['animals']" :hint="$stats['alive'].' currently alive'" />
             <x-stat-card label="Active listings" :value="$stats['listings']" hint="Visible in the marketplace" />

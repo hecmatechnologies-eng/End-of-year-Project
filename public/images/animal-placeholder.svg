@@ -1,25 +1,127 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Tulime livestock placeholder">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%" role="img" aria-label="The Multi-Animal Cluster Livestock Placeholder">
     <defs>
-        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ecfdf5"/>
-            <stop offset="100%" stop-color="#d1fae5"/>
+        <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="50%" stop-color="#f0fdf4"/>
+            <stop offset="100%" stop-color="#e6f7ee"/>
         </linearGradient>
+        <linearGradient id="badgeGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#059669"/>
+            <stop offset="100%" stop-color="#047857"/>
+        </linearGradient>
+        <linearGradient id="cowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#065f46"/>
+            <stop offset="100%" stop-color="#047857"/>
+        </linearGradient>
+        <linearGradient id="goatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f766e"/>
+            <stop offset="100%" stop-color="#115e59"/>
+        </linearGradient>
+        <linearGradient id="pigGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#047857"/>
+            <stop offset="100%" stop-color="#065f46"/>
+        </linearGradient>
+        <linearGradient id="poultryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#10b981"/>
+            <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+        <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#064e3b" flood-opacity="0.10"/>
+        </filter>
     </defs>
-    <rect width="800" height="600" fill="url(#bg)"/>
-    <circle cx="400" cy="300" r="150" fill="#a7f3d0" opacity=".7"/>
-    <g fill="#047857">
-        <path d="M318 253c0-22 18-40 40-40h84c22 0 40 18 40 40v50c0 44-36 80-80 80h-4c-44 0-80-36-80-80v-50Z" opacity=".18"/>
-        <path d="M346 250c-12 0-22 10-22 22v12c0 6 5 11 11 11h11v-45h-0Z"/>
-        <path d="M454 250c12 0 22 10 22 22v12c0 6-5 11-11 11h-11v-45Z"/>
-        <path d="M358 306c0 26 19 47 42 47s42-21 42-47v-38h-84v38Z"/>
-        <path d="M371 341c-2 14-9 26-20 34v11h18l9-27 9 27h18v-11c-11-8-18-20-20-34h-14Z" opacity=".75"/>
+
+    <!-- Canvas Background -->
+    <rect width="800" height="600" fill="url(#bgGradient)"/>
+
+    <!-- Subtle framing pattern / circular backdrop -->
+    <g opacity="0.6">
+        <circle cx="400" cy="270" r="230" fill="#ffffff" filter="url(#softShadow)"/>
+        <circle cx="400" cy="270" r="215" fill="none" stroke="#d1fae5" stroke-width="3" stroke-dasharray="6 6"/>
+        <circle cx="400" cy="270" r="195" fill="#f0fdf4"/>
     </g>
-    <g fill="#065f46">
-        <circle cx="378" cy="286" r="5"/>
-        <circle cx="422" cy="286" r="5"/>
-        <path d="M390 303c6 5 14 5 20 0" fill="none" stroke="#065f46" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- THE MULTI-ANIMAL CLUSTER ICON -->
+    <g transform="translate(400, 260) scale(1.15) translate(-400, -250)" filter="url(#softShadow)">
+
+        <!-- 1. CATTLE / COW / BULL (Center-Left Anchor) -->
+        <!-- Cow Body & Neck -->
+        <path d="M 230 360 C 230 310, 255 250, 310 220 L 330 190 C 330 180, 320 160, 305 160 C 295 160, 285 165, 275 175 C 270 180, 262 178, 262 170 C 262 145, 290 120, 325 125 C 340 127, 352 138, 360 152 C 375 140, 400 140, 415 152 C 423 138, 435 127, 450 125 C 485 120, 513 145, 513 170 C 513 178, 505 180, 500 175 C 490 165, 480 160, 470 160 C 455 160, 445 180, 445 190 L 465 220 C 520 250, 545 310, 545 360 Z" fill="url(#cowGrad)"/>
+
+        <!-- Cow Head Details / Ears & Forehead -->
+        <g fill="#ecfdf5" opacity="0.95">
+            <!-- Left Horn Accent -->
+            <path d="M 305 160 C 290 160, 275 145, 275 130 C 295 135, 315 150, 325 165 Z" fill="#a7f3d0"/>
+            <!-- Right Horn Accent -->
+            <path d="M 470 160 C 485 160, 500 145, 500 130 C 480 135, 460 150, 450 165 Z" fill="#a7f3d0"/>
+            <!-- Left Ear -->
+            <path d="M 310 195 C 280 195, 265 210, 270 225 C 285 225, 305 215, 320 205 Z" fill="#d1fae5"/>
+            <!-- Right Ear -->
+            <path d="M 465 195 C 495 195, 510 210, 505 225 C 490 225, 470 215, 455 205 Z" fill="#d1fae5"/>
+            <!-- Cow Muzzle & Nose Bridge -->
+            <path d="M 350 205 C 350 185, 425 185, 425 205 L 435 270 C 435 300, 340 300, 340 270 Z" fill="#f0fdf4"/>
+            <!-- Muzzle Details -->
+            <ellipse cx="387" cy="275" rx="36" ry="20" fill="#d1fae5"/>
+            <circle cx="372" cy="275" r="5" fill="#047857"/>
+            <circle cx="402" cy="275" r="5" fill="#047857"/>
+            <!-- Eyes -->
+            <circle cx="352" cy="225" r="5.5" fill="#065f46"/>
+            <circle cx="422" cy="225" r="5.5" fill="#065f46"/>
+        </g>
+
+        <!-- 2. SHEEP / GOAT (Left Flank Silhouette) -->
+        <g transform="translate(195, 220) scale(0.72)">
+            <!-- Curved Horn -->
+            <path d="M 160 110 C 130 80, 95 85, 80 110 C 70 128, 75 150, 95 155 C 105 158, 115 150, 110 140 C 102 125, 115 105, 138 112 C 145 115, 155 125, 155 135 L 140 160" fill="none" stroke="#6ee7b7" stroke-width="12" stroke-linecap="round"/>
+            <!-- Goat Head & Neck -->
+            <path d="M 140 140 C 130 140, 100 165, 85 195 C 70 225, 80 250, 105 255 C 125 260, 145 240, 160 215 L 185 280 L 235 280 L 195 170 Z" fill="url(#goatGrad)"/>
+            <!-- Goat Ear & Eye -->
+            <path d="M 145 155 C 130 155, 120 165, 115 180 C 130 180, 145 170, 150 160 Z" fill="#a7f3d0"/>
+            <circle cx="120" cy="195" r="4.5" fill="#f0fdf4"/>
+        </g>
+
+        <!-- 3. PIG / SWINE (Foreground Right-Center Silhouette) -->
+        <g transform="translate(390, 240) scale(0.68)">
+            <!-- Pig Body & Head -->
+            <path d="M 130 250 C 110 215, 80 190, 45 185 C 35 183, 30 170, 38 162 C 55 145, 80 145, 95 160 C 115 140, 150 135, 185 150 C 215 162, 235 195, 235 240 C 235 270, 215 285, 180 285 L 120 285 Z" fill="url(#pigGrad)"/>
+            <!-- Flopped Ear -->
+            <path d="M 95 160 C 95 175, 105 195, 120 200 C 125 190, 125 175, 115 165 Z" fill="#6ee7b7"/>
+            <!-- Snout -->
+            <ellipse cx="40" cy="195" rx="16" ry="13" fill="#a7f3d0"/>
+            <circle cx="36" cy="195" r="3" fill="#047857"/>
+            <circle cx="44" cy="195" r="3" fill="#047857"/>
+            <!-- Eye -->
+            <circle cx="85" cy="178" r="4.5" fill="#f0fdf4"/>
+        </g>
+
+        <!-- 4. POULTRY / ROOSTER (Right Flank Silhouette) -->
+        <g transform="translate(490, 215) scale(0.65)">
+            <!-- Rooster Comb -->
+            <path d="M 85 95 C 75 75, 88 60, 95 65 C 102 55, 115 55, 118 68 C 128 58, 140 65, 138 80 C 145 80, 150 88, 145 98 Z" fill="#34d399"/>
+            <!-- Head, Beak & Chest -->
+            <path d="M 95 95 C 95 120, 110 140, 110 160 C 110 180, 80 205, 60 210 C 50 212, 45 220, 50 230 C 65 250, 110 260, 145 245 C 175 230, 185 195, 180 160 C 175 130, 150 105, 125 95 Z" fill="url(#poultryGrad)"/>
+            <!-- Beak -->
+            <path d="M 85 110 L 60 120 L 85 128 Z" fill="#fef08a"/>
+            <!-- Wattle -->
+            <path d="M 90 128 C 85 142, 95 152, 100 145 C 105 138, 102 128, 95 128 Z" fill="#10b981"/>
+            <!-- Eye -->
+            <circle cx="105" cy="112" r="4" fill="#065f46"/>
+        </g>
+
+        <!-- Ground Line / Shadow -->
+        <ellipse cx="387" cy="375" rx="190" ry="16" fill="#064e3b" opacity="0.12"/>
     </g>
-    <path d="M400 116c-46 0-83 32-83 77 0 16 5 30 14 42 8-38 31-59 69-69-24 19-38 42-42 73 12 11 27 17 42 17 45 0 83-36 83-81 0-33-37-59-83-59Z" fill="#059669" opacity=".16"/>
-    <text x="400" y="486" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="28" font-weight="700" fill="#047857">Tulime Livestock System</text>
-    <text x="400" y="520" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="17" fill="#047857" opacity=".8">Add a photo to show this animal</text>
+
+    <!-- Bottom Badge & Label -->
+    <g transform="translate(400, 485)">
+        <!-- Pill Badge -->
+        <rect x="-140" y="-22" width="280" height="44" rx="22" fill="url(#badgeGradient)" filter="url(#softShadow)"/>
+        <text x="0" y="6" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="1">
+            LIVESTOCK PROFILE
+        </text>
+
+        <!-- Subtitle -->
+        <text x="0" y="44" text-anchor="middle" font-family="Figtree, system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#047857">
+            Tulime Multi-Animal Record System
+        </text>
+    </g>
 </svg>

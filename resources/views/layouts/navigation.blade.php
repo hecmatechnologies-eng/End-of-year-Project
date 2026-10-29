@@ -42,7 +42,7 @@
 
                             <span class="text-start">
                                 <span class="block text-sm font-semibold text-gray-800">{{ Auth::user()->name }}</span>
-                                <span class="block text-xs font-normal text-gray-500">{{ Auth::user()->farm_name }}</span>
+                                <span class="block text-xs font-normal text-gray-500">{{ Auth::user()->farm_name ?: 'Farm profile pending' }}</span>
                             </span>
 
                             <svg class="h-4 w-4 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -107,7 +107,7 @@
         <div class="border-t border-gray-200 pb-1 pt-4">
             <div class="px-4">
                 <div class="text-base font-medium text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="text-sm font-medium text-gray-500">{{ Auth::user()->farm_name }}</div>
+                <div class="text-sm font-medium text-gray-500">{{ Auth::user()->farm_name ?: 'Farm profile pending' }}</div>
             </div>
 
             <div class="mt-3 space-y-1">

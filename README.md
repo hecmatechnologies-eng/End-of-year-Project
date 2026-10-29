@@ -6,7 +6,7 @@
 [![PHP Version](https://img.shields.io/badge/php-8.3%2B-blue.svg)](https://www.php.net/)
 [![Laravel](https://img.shields.io/badge/Laravel-12.x-red.svg)](https://laravel.com)
 [![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.x-38bdf8.svg)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/tests-73%20passed-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-78%20passed-brightgreen.svg)](tests/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 ---
@@ -66,7 +66,7 @@ By providing verifiable animal lineage, health history, and transparent local pr
 | **Database** | [SQLite](https://www.sqlite.org/) (Dev/Testing) / MySQL / PostgreSQL | Relational storage for animals, activities, listings, photos, and messages |
 | **Frontend** | [Blade](https://laravel.com/docs/blade), [Tailwind CSS](https://tailwindcss.com/), [Alpine.js](https://alpinejs.dev/) | Responsive, modern, mobile-friendly interface |
 | **Asset Bundling** | [Vite](https://vitejs.dev/) | Lightning-fast asset compilation and live hot-reloading |
-| **Testing** | [PHPUnit](https://phpunit.de/) | 73 feature & unit tests guaranteeing domain reliability |
+| **Testing** | [PHPUnit](https://phpunit.de/) | 78 feature & unit tests guaranteeing domain reliability |
 | **Formatting** | [Laravel Pint](https://laravel.com/docs/pint) | Automated PSR-12 and Laravel-compliant code styling |
 
 ---
@@ -196,7 +196,7 @@ PASS  Tests\Feature\ProfileTest
 PASS  Tests\Feature\TulimeDomainModelTest
 PASS  Tests\Unit\ExampleTest
 
-Tests:    73 passed (249 assertions)
+Tests:    78 passed (279 assertions)
 Duration: ~2.5s
 ```
 
