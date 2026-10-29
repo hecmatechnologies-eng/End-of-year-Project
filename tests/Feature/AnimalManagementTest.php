@@ -72,7 +72,7 @@ class AnimalManagementTest extends TestCase
         ]);
     }
 
-    public function test_a_tag_number_must_be_unique(): void
+    public function test_a_tag_number_must_be_unique_within_the_same_farm(): void
     {
         $farmer = User::factory()->create();
         Animal::factory()->for($farmer, 'owner')->create(['tag_number' => 'TYLI-2000']);
@@ -89,6 +89,28 @@ class AnimalManagementTest extends TestCase
         $response->assertRedirect(route('animals.create'));
         $response->assertSessionHasErrors('tag_number');
         $this->assertDatabaseCount('animals', 1);
+    }
+
+    public function test_different_farmers_can_use_the_same_tag_number(): void
+    {
+        $farmerA = User::factory()->create();
+        $farmerB = User::factory()->create();
+
+        Animal::factory()->for($farmerA, 'owner')->create(['tag_number' => 'TAG-001']);
+
+        $response = $this->actingAs($farmerB)
+            ->post(route('animals.store'), [
+                'tag_number' => 'TAG-001',
+                'species' => 'cattle',
+                'sex' => 'female',
+                'status' => 'alive',
+            ]);
+
+        $animalB = Animal::where('user_id', $farmerB->id)->where('tag_number', 'TAG-001')->first();
+
+        $this->assertNotNull($animalB);
+        $response->assertRedirect(route('animals.show', $animalB));
+        $this->assertStringContainsString('/me/animals/'.$animalB->id, route('animals.show', $animalB));
     }
 
     public function test_another_farmer_cannot_view_an_animal_record(): void

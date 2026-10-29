@@ -35,13 +35,16 @@ class AnimalRequest extends FormRequest
     {
         $animal = $this->route('animal');
         $ignoreId = $animal instanceof Animal ? $animal->id : null;
+        $userId = $this->user()?->id ?? ($animal instanceof Animal ? $animal->user_id : null);
 
         return [
             'tag_number' => [
                 'required',
                 'string',
                 'max:50',
-                Rule::unique('animals', 'tag_number')->ignore($ignoreId),
+                Rule::unique('animals', 'tag_number')
+                    ->where(fn ($query) => $query->where('user_id', $userId))
+                    ->ignore($ignoreId),
             ],
             'name' => ['nullable', 'string', 'max:255'],
             'species' => ['required', Rule::enum(Species::class)],
@@ -50,6 +53,16 @@ class AnimalRequest extends FormRequest
             'date_of_birth' => ['nullable', 'date', 'before_or_equal:today'],
             'status' => ['required', Rule::enum(AnimalStatus::class)],
             'notes' => ['nullable', 'string', 'max:2000'],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'tag_number.unique' => 'You already have an animal in your herd with this tag ID. Tag IDs must be unique within your farm.',
         ];
     }
 }

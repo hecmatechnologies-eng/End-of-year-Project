@@ -207,6 +207,13 @@
                 @endif
             </section>
 
+            <!-- Social Share Component -->
+            <x-social-share
+                :url="url()->current()"
+                :title="$listing->animal->name ?: ($listing->animal->species->value . ' - ' . $listing->animal->tag_number)"
+                :text="'Check out this ' . $listing->animal->species->value . ' (' . ($listing->animal->breed ?: 'Breed') . ') listed for sale in ' . ($listing->animal->owner->district ?: 'Teso') . ' on Tulime Livestock Marketplace for UGX ' . number_format($listing->asking_price)"
+            />
+
             @if ($isOwner)
                 <section class="rounded-xl border border-red-100 bg-red-50/60 p-5">
                     <h3 class="text-base font-semibold text-red-900">Manage listing</h3>

@@ -14,16 +14,20 @@ Route::get('/', fn () => view('welcome'))->name('home');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
-    Route::resource('animals', AnimalController::class);
+    Route::prefix('me')->group(function () {
+        Route::resource('animals', AnimalController::class);
+
+        Route::scopeBindings()->group(function () {
+            Route::resource('animals.activities', AnimalActivityController::class)
+                ->only(['store', 'destroy']);
+        });
+    });
 
     Route::resource('marketplace', ListingController::class)
         ->parameters(['marketplace' => 'listing'])
         ->names('listings');
 
     Route::scopeBindings()->group(function () {
-        Route::resource('animals.activities', AnimalActivityController::class)
-            ->only(['store', 'destroy']);
-
         Route::delete('marketplace/{listing}/photos/{photo}', [ListingPhotoController::class, 'destroy'])
             ->name('listings.photos.destroy');
     });
