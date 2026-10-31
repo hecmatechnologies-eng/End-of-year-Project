@@ -3,6 +3,7 @@
 use App\Http\Controllers\AnimalActivityController;
 use App\Http\Controllers\AnimalController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\FarmActivityController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\ListingMessageController;
 use App\Http\Controllers\ListingPhotoController;
@@ -13,6 +14,8 @@ Route::get('/', fn () => view('welcome'))->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
+    Route::get('/activities', [FarmActivityController::class, 'index'])->name('activities.index');
+    Route::post('/activities', [FarmActivityController::class, 'store'])->name('activities.store');
 
     Route::prefix('me')->group(function () {
         Route::resource('animals', AnimalController::class);

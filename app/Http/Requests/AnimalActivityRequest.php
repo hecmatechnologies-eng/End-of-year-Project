@@ -21,7 +21,7 @@ class AnimalActivityRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        $rules = [
             'type' => ['required', Rule::enum(ActivityType::class)],
             'occurred_on' => ['required', 'date', 'before_or_equal:today'],
             'disease' => ['nullable', 'string', 'max:100'],
@@ -34,6 +34,12 @@ class AnimalActivityRequest extends FormRequest
             'notes' => ['nullable', 'string', 'max:2000'],
             'metadata' => ['nullable', 'array'],
         ];
+
+        if (! $this->route('animal')) {
+            $rules['animal_id'] = ['required', 'integer', 'exists:animals,id'];
+        }
+
+        return $rules;
     }
 
     /**
@@ -43,7 +49,7 @@ class AnimalActivityRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
-                $animal = $this->route('animal');
+                $animal = $this->route('animal') ?? Animal::find($this->input('animal_id'));
 
                 if ($animal instanceof Animal && $animal->status !== AnimalStatus::Alive) {
                     $validator->errors()->add(
