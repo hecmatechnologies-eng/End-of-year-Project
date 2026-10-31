@@ -24,8 +24,15 @@ class AnimalActivityRequest extends FormRequest
         return [
             'type' => ['required', Rule::enum(ActivityType::class)],
             'occurred_on' => ['required', 'date', 'before_or_equal:today'],
+            'disease' => ['nullable', 'string', 'max:100'],
+            'drug_administered' => ['nullable', 'string', 'max:150'],
+            'dosage' => ['nullable', 'string', 'max:60'],
+            'next_due_date' => ['nullable', 'date', 'after_or_equal:occurred_on'],
             'amount' => ['nullable', 'numeric', 'min:0', 'max:999999999', 'required_if:type,sale'],
+            'administered_by' => ['nullable', 'string', 'max:100'],
+            'batch_number' => ['nullable', 'string', 'max:60'],
             'notes' => ['nullable', 'string', 'max:2000'],
+            'metadata' => ['nullable', 'array'],
         ];
     }
 

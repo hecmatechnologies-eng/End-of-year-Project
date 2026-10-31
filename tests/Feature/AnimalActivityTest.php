@@ -154,4 +154,45 @@ class AnimalActivityTest extends TestCase
         $this->assertSame(ListingStatus::Active, $listing->refresh()->status);
         $this->assertNull($listing->sold_at);
     }
+
+    public function test_a_farmer_can_record_a_vaccination_with_clinical_specifications_and_next_booster_date(): void
+    {
+        $farmer = User::factory()->create();
+        $animal = Animal::factory()->for($farmer, 'owner')->create();
+
+        $occurredOn = now()->subDays(2)->format('Y-m-d');
+        $nextDue = now()->addMonths(6)->format('Y-m-d');
+
+        $response = $this->actingAs($farmer)->post(route('animals.activities.store', $animal), [
+            'type' => 'vaccination',
+            'occurred_on' => $occurredOn,
+            'disease' => 'Foot-and-Mouth Disease (FMD)',
+            'drug_administered' => 'Aftovaxpur',
+            'dosage' => '2ml Subcutaneous',
+            'next_due_date' => $nextDue,
+            'administered_by' => 'Dr. Opio (District Vet Officer)',
+            'batch_number' => 'LOT-2026-FMD-09',
+            'notes' => 'Routine biannual herd protection.',
+        ]);
+
+        $response->assertRedirect();
+
+        $this->assertDatabaseHas('animal_activities', [
+            'animal_id' => $animal->id,
+            'user_id' => $farmer->id,
+            'type' => 'vaccination',
+            'disease' => 'Foot-and-Mouth Disease (FMD)',
+            'drug_administered' => 'Aftovaxpur',
+            'dosage' => '2ml Subcutaneous',
+            'administered_by' => 'Dr. Opio (District Vet Officer)',
+            'batch_number' => 'LOT-2026-FMD-09',
+        ]);
+
+        /** @var AnimalActivity $activity */
+        $activity = AnimalActivity::where('animal_id', $animal->id)->first();
+        $this->assertSame($nextDue, $activity->next_due_date->toDateString());
+        $this->assertFalse($activity->isOverdue());
+        $this->assertFalse($activity->isDueSoon(14));
+        $this->assertCount(1, AnimalActivity::upcomingDue(200)->get());
+    }
 }

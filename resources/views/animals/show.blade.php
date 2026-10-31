@@ -170,19 +170,62 @@
                                     <x-enum-badge :value="$activity->type" />
 
                                     <div>
-                                        <p class="text-sm font-semibold text-gray-900">
-                                            {{ $activity->type->label() }}
-                                            @if ($activity->amount !== null)
-                                                <span class="font-normal text-gray-500">· UGX {{ number_format((float) $activity->amount) }}</span>
-                                            @endif
-                                        </p>
-                                        <p class="mt-1 text-sm text-gray-600">{{ $activity->occurred_on->format('d M Y') }}</p>
+                                        <div class="flex items-center gap-2">
+                                            <p class="text-sm font-bold text-gray-900">
+                                                {{ $activity->type->label() }}
+                                                @if ($activity->disease)
+                                                    <span class="text-emerald-800 font-semibold">· {{ $activity->disease }}</span>
+                                                @endif
+                                                @if ($activity->amount !== null)
+                                                    <span class="font-normal text-gray-500">· UGX {{ number_format((float) $activity->amount) }}</span>
+                                                @endif
+                                            </p>
+                                        </div>
 
-                                        @if ($activity->notes)
-                                            <p class="mt-2 whitespace-pre-line text-sm text-gray-600">{{ $activity->notes }}</p>
+                                        <p class="mt-1 text-xs text-gray-600">Administered: {{ $activity->occurred_on->format('d M Y') }}</p>
+
+                                        <!-- Clinical Details (Drug, Dosage, Next Administration) -->
+                                        @if ($activity->drug_administered || $activity->dosage || $activity->next_due_date || $activity->administered_by)
+                                            <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
+                                                @if ($activity->drug_administered)
+                                                    <span class="inline-flex items-center gap-1 rounded-md bg-stone-100 px-2 py-0.5 font-medium text-stone-800">
+                                                        💊 {{ $activity->drug_administered }}
+                                                        @if ($activity->dosage)
+                                                            <span class="text-stone-500">({{ $activity->dosage }})</span>
+                                                        @endif
+                                                    </span>
+                                                @endif
+
+                                                @if ($activity->administered_by)
+                                                    <span class="inline-flex items-center gap-1 rounded-md bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
+                                                        👨‍⚕️ {{ $activity->administered_by }}
+                                                    </span>
+                                                @endif
+
+                                                @if ($activity->batch_number)
+                                                    <span class="inline-flex items-center gap-1 rounded-md bg-stone-100 px-2 py-0.5 font-mono text-[11px] text-stone-600">
+                                                        Lot: {{ $activity->batch_number }}
+                                                    </span>
+                                                @endif
+
+                                                @if ($activity->next_due_date)
+                                                    <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold {{ $activity->isOverdue() ? 'bg-red-100 text-red-800' : ($activity->isDueSoon() ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') }}">
+                                                        📅 Next Booster: {{ $activity->next_due_date->format('d M Y') }}
+                                                        @if ($activity->isOverdue())
+                                                            <span class="text-[10px] font-bold uppercase">(Overdue)</span>
+                                                        @elseif ($activity->isDueSoon())
+                                                            <span class="text-[10px] font-bold uppercase">(Due Soon)</span>
+                                                        @endif
+                                                    </span>
+                                                @endif
+                                            </div>
                                         @endif
 
-                                        <p class="mt-2 text-xs text-gray-400">
+                                        @if ($activity->notes)
+                                            <p class="mt-2 whitespace-pre-line text-xs sm:text-sm text-gray-600 bg-stone-50/70 p-2.5 rounded-lg border border-gray-100">{{ $activity->notes }}</p>
+                                        @endif
+
+                                        <p class="mt-2 text-[11px] text-gray-400">
                                             Recorded by {{ $activity->recordedBy?->name ?? 'a farm user' }} on {{ $activity->created_at->format('d M Y') }}
                                         </p>
                                     </div>
@@ -216,27 +259,70 @@
                             <div>
                                 <x-input-label for="type" :value="__('Activity type')" />
                                 <select id="type" name="type" x-model="type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" required>
-                                    @foreach ($activityTypes as $type)
-                                        <option value="{{ $type->value }}">{{ $type->label() }}</option>
+                                    @foreach ($activityTypes as $activityType)
+                                        <option value="{{ $activityType->value }}">{{ $activityType->label() }}</option>
                                     @endforeach
                                 </select>
                             </div>
 
                             <div>
-                                <x-input-label for="occurred_on" :value="__('Date')" />
+                                <x-input-label for="occurred_on" :value="__('Date of administration')" />
                                 <x-text-input id="occurred_on" name="occurred_on" type="date" class="mt-1 block w-full" :value="old('occurred_on', now()->format('Y-m-d'))" max="{{ now()->format('Y-m-d') }}" required />
                             </div>
 
                             <div>
-                                <x-input-label for="amount" :value="__('Amount (UGX)')" />
-                                <x-text-input id="amount" name="amount" type="number" min="0" step="1" class="mt-1 block w-full" :value="old('amount')" x-bind:required="type === 'sale'" />
-                                <p class="mt-1 text-xs text-gray-500">Sale price, or the cost of a vaccination or treatment.</p>
+                                <x-input-label for="amount">
+                                    <span x-text="type === 'sale' ? 'Sale Price (UGX) *' : (type === 'treatment' ? 'Treatment Cost (UGX)' : 'Vaccination Fee (UGX)')"></span>
+                                </x-input-label>
+                                <x-text-input id="amount" name="amount" type="number" min="0" step="1" class="mt-1 block w-full" :value="old('amount')" x-bind:required="type === 'sale'" placeholder="e.g. 50000" />
+                                <p class="mt-1 text-xs text-gray-500" x-text="type === 'sale' ? 'Required for animal sale.' : 'Optional medical or vet expense.'"></p>
+                            </div>
+                        </div>
+
+                        <!-- Clinical Details (Vaccination & Treatment) -->
+                        <div x-show="type === 'vaccination' || type === 'treatment'" x-transition class="rounded-xl border border-emerald-100 bg-emerald-50/40 p-4 space-y-4">
+                            <p class="text-xs font-bold uppercase tracking-wider text-emerald-800">Clinical & Medical Specifications</p>
+
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <x-input-label for="disease" :value="__('Target Disease / Medical Condition')" />
+                                    <x-text-input id="disease" name="disease" type="text" class="mt-1 block w-full" :value="old('disease')" placeholder="e.g. Foot-and-Mouth Disease (FMD), Anthrax, ECF" />
+                                </div>
+
+                                <div>
+                                    <x-input-label for="drug_administered" :value="__('Vaccine / Drug Administered')" />
+                                    <x-text-input id="drug_administered" name="drug_administered" type="text" class="mt-1 block w-full" :value="old('drug_administered')" placeholder="e.g. Aftovaxpur, Oxytetracycline 20%" />
+                                </div>
+                            </div>
+
+                            <div class="grid gap-4 sm:grid-cols-3">
+                                <div>
+                                    <x-input-label for="dosage" :value="__('Dosage & Route')" />
+                                    <x-text-input id="dosage" name="dosage" type="text" class="mt-1 block w-full" :value="old('dosage')" placeholder="e.g. 2ml Subcutaneous" />
+                                </div>
+
+                                <div>
+                                    <x-input-label for="next_due_date" :value="__('Next Booster / Follow-up Date')" />
+                                    <x-text-input id="next_due_date" name="next_due_date" type="date" class="mt-1 block w-full" :value="old('next_due_date')" />
+                                </div>
+
+                                <div>
+                                    <x-input-label for="administered_by" :value="__('Administering Vet / Officer')" />
+                                    <x-text-input id="administered_by" name="administered_by" type="text" class="mt-1 block w-full" :value="old('administered_by')" placeholder="e.g. Dr. Opio (Veterinary Officer)" />
+                                </div>
+                            </div>
+
+                            <div x-show="type === 'vaccination'" class="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <x-input-label for="batch_number" :value="__('Vaccine Batch / Lot No.')" />
+                                    <x-text-input id="batch_number" name="batch_number" type="text" class="mt-1 block w-full" :value="old('batch_number')" placeholder="e.g. LOT-2026-FMD" />
+                                </div>
                             </div>
                         </div>
 
                         <div>
-                            <x-input-label for="notes" :value="__('Notes (optional)')" />
-                            <textarea id="notes" name="notes" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" placeholder="e.g. Vaccine used, dosage or buyer details">{{ old('notes') }}</textarea>
+                            <x-input-label for="notes" :value="__('Additional Clinical & Farmer Notes')" />
+                            <textarea id="notes" name="notes" rows="2" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" placeholder="e.g. Animal reaction, quarantine recommendations, or follow-up instructions">{{ old('notes') }}</textarea>
                         </div>
 
                         <x-primary-button>

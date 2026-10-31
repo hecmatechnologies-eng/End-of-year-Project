@@ -15,7 +15,7 @@ class RecordAnimalActivity
     /**
      * Record a lifetime activity and apply any status changes it implies.
      *
-     * @param  array{type: string, occurred_on: string, amount?: int|float|string|null, notes?: string|null}  $data
+     * @param  array<string, mixed>  $data
      */
     public function handle(Animal $animal, array $data, User $recordedBy): AnimalActivity
     {
@@ -25,9 +25,16 @@ class RecordAnimalActivity
             $activity = $animal->activities()->create([
                 'user_id' => $recordedBy->id,
                 'type' => $type,
+                'disease' => $data['disease'] ?? null,
+                'drug_administered' => $data['drug_administered'] ?? null,
+                'dosage' => $data['dosage'] ?? null,
                 'occurred_on' => $data['occurred_on'],
+                'next_due_date' => $data['next_due_date'] ?? null,
                 'amount' => $data['amount'] ?? null,
+                'administered_by' => $data['administered_by'] ?? null,
+                'batch_number' => $data['batch_number'] ?? null,
                 'notes' => $data['notes'] ?? null,
+                'metadata' => $data['metadata'] ?? null,
             ]);
 
             if ($type === ActivityType::Sale) {
