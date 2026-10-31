@@ -92,22 +92,6 @@
 
                     {{ $slot }}
                 </main>
-
-                <!-- Shell Footer -->
-                <footer class="mt-auto border-t border-gray-200/70 bg-white/60 py-6 text-xs text-gray-500">
-                    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 sm:flex-row sm:px-6 lg:px-8">
-                        <div class="flex items-center gap-2">
-                            <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                            <span class="font-semibold text-gray-800">{{ config('app.name') }}</span>
-                            <span>&copy; {{ date('Y') }} — Teso Livestock Farmer Network</span>
-                        </div>
-                        <div class="flex items-center gap-5">
-                            <a href="{{ route('listings.index') }}" class="hover:text-emerald-700 transition">Marketplace</a>
-                            <a href="{{ route('animals.index') }}" class="hover:text-emerald-700 transition">Herd Records</a>
-                            <a href="{{ route('profile.edit') }}" class="hover:text-emerald-700 transition">Farm Settings</a>
-                        </div>
-                    </div>
-                </footer>
             </div>
         </div>
 
