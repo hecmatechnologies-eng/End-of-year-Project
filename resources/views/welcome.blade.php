@@ -112,233 +112,243 @@
                         </div>
                     </div>
 
-                    <!-- Right Column: Animated "Fake App Recording" Hero Demo Card -->
+                    <!-- Right Column: Modern Notion/B2B Style Interactive Product Recording -->
                     <div class="lg:col-span-5" x-data="tulimeDemo()" x-init="start()">
                         <div class="relative mx-auto max-w-md lg:max-w-none">
                             <!-- Background Glow Effect -->
                             <div class="demo-glow-bg" aria-hidden="true"></div>
 
-                            <!-- Browser Window Frame -->
+                            <!-- Browser Window Frame (B2B SaaS / Notion style) -->
                             <div class="demo-window">
-                                <!-- Chrome bar -->
+                                <!-- Top Chrome Bar -->
                                 <div class="demo-window__chrome">
-                                    <span class="demo-window__dot" style="background:#ff5f57"></span>
-                                    <span class="demo-window__dot" style="background:#ffbd2e"></span>
-                                    <span class="demo-window__dot" style="background:#28c840"></span>
-                                    <span class="demo-window__addressbar">tulime.app/dashboard</span>
+                                    <div class="demo-window__dots">
+                                        <span class="demo-window__dot" style="background:#ff5f57"></span>
+                                        <span class="demo-window__dot" style="background:#ffbd2e"></span>
+                                        <span class="demo-window__dot" style="background:#28c840"></span>
+                                    </div>
+                                    <div class="demo-window__breadcrumbs">
+                                        <span class="text-gray-400">Arapai Farm</span>
+                                        <span class="text-gray-300">/</span>
+                                        <span class="text-emerald-800">📋 Herd Registry</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 border border-emerald-200">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                            Synced
+                                        </span>
+                                    </div>
                                 </div>
 
-                                <!-- App screen body -->
-                                <div class="demo-screen flex relative" style="min-height: 330px;">
-                                    <!-- Sidebar nav -->
-                                    <nav class="demo-sidebar hidden sm:flex flex-col gap-1 select-none" aria-hidden="true">
-                                        <div class="px-2 pb-2.5 mb-1 border-b border-gray-100 flex items-center gap-1.5">
-                                            <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
-                                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Tulime</span>
-                                        </div>
-                                        <!-- Nav items -->
-                                        <div class="demo-nav-item" :class="{ 'active': step === 0 }">
-                                            <svg class="h-3.5 w-3.5 shrink-0" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-                                            <span>Dashboard</span>
-                                        </div>
-                                        <div class="demo-nav-item" :class="{ 'active': step >= 1 && step <= 3 }">
-                                            <svg class="h-3.5 w-3.5 shrink-0" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
-                                            <span>My Herd</span>
-                                        </div>
-                                        <div class="demo-nav-item" :class="{ 'active': step >= 4 }">
-                                            <svg class="h-3.5 w-3.5 shrink-0" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                                            <span>Market</span>
-                                        </div>
-                                        <div class="demo-nav-item mt-auto text-gray-400">
-                                            <svg class="h-3.5 w-3.5 shrink-0" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                            <span>Profile</span>
-                                        </div>
-                                    </nav>
+                                <!-- Notion-style Database Toolbar -->
+                                <div class="flex items-center justify-between border-b border-gray-100 bg-white px-3.5 py-2">
+                                    <!-- View switchers -->
+                                    <div class="flex items-center gap-1">
+                                        <span class="inline-flex items-center gap-1 rounded-md bg-gray-100 px-2 py-1 text-[11px] font-bold text-gray-900 shadow-xs">
+                                            <svg class="h-3 w-3 text-gray-500" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                            Table View
+                                        </span>
+                                        <span class="hidden sm:inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-gray-500 hover:bg-gray-50">
+                                            <svg class="h-3 w-3 text-gray-400" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6" height="16" rx="1"/><rect x="14" y="4" width="6" height="10" rx="1"/></svg>
+                                            Board
+                                        </span>
+                                    </div>
 
-                                    <!-- Main Content Area -->
-                                    <div class="flex-1 p-4 relative overflow-hidden select-none">
-                                        <!-- Step 0: Farm Overview -->
-                                        <div x-show="step === 0" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="space-y-3">
-                                            <div class="flex items-center justify-between">
-                                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Arapai Farm • Soroti</p>
-                                                <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
-                                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                                                    Online
+                                    <!-- Action Button targeted by cursor -->
+                                    <button
+                                        id="btn-add-animal"
+                                        type="button"
+                                        class="inline-flex items-center gap-1 rounded-md bg-emerald-700 px-2.5 py-1 text-[11px] font-bold text-white shadow-xs transition hover:bg-emerald-800"
+                                        :class="{ 'ring-2 ring-emerald-400 scale-95': clicking && step === 0 }"
+                                    >
+                                        <svg class="h-3 w-3" width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 4v16m8-8H4"/></svg>
+                                        <span>+ Add Record</span>
+                                    </button>
+                                </div>
+
+                                <!-- App Screen Content with Bounding Target Tracker -->
+                                <div class="demo-screen p-3 relative overflow-hidden select-none" x-ref="demoScreen">
+                                    <!-- Table Headers -->
+                                    <div class="grid grid-cols-12 gap-2 border-b border-gray-100 pb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-gray-400">
+                                        <div class="col-span-3">Ear Tag</div>
+                                        <div class="col-span-4">Livestock / Breed</div>
+                                        <div class="col-span-3">Health Status</div>
+                                        <div class="col-span-2 text-right">Market</div>
+                                    </div>
+
+                                    <!-- Table Rows -->
+                                    <div class="divide-y divide-gray-50 text-[11px]">
+                                        <!-- Row 1 -->
+                                        <div class="grid grid-cols-12 gap-2 items-center py-2.5 hover:bg-stone-50/60 transition">
+                                            <div class="col-span-3 font-bold text-gray-900 flex items-center gap-1.5">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                                TYLI-001
+                                            </div>
+                                            <div class="col-span-4 text-gray-700 truncate">Zebu Bull • 3 yrs</div>
+                                            <div class="col-span-3">
+                                                <span class="inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                                                    ✓ Vaccinated
                                                 </span>
                                             </div>
-                                            <div class="grid grid-cols-2 gap-2.5">
-                                                <div class="rounded-xl border border-emerald-100 bg-white p-3 shadow-xs">
-                                                    <p class="tabular-numbers text-2xl font-extrabold text-emerald-700">24</p>
-                                                    <p class="text-[11px] font-semibold text-gray-800">Total Animals</p>
-                                                    <p class="text-[10px] text-gray-500">Cattle & Goats</p>
-                                                </div>
-                                                <div class="rounded-xl border border-amber-100 bg-white p-3 shadow-xs">
-                                                    <p class="tabular-numbers text-2xl font-extrabold text-amber-600">6</p>
-                                                    <p class="text-[11px] font-semibold text-gray-800">In Market</p>
-                                                    <p class="text-[10px] text-gray-500">Peer Listings</p>
-                                                </div>
-                                            </div>
-                                            <div class="rounded-lg border border-gray-100 bg-white p-2.5 flex items-center gap-2.5">
-                                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700 text-xs font-bold">✓</span>
-                                                <div class="min-w-0 flex-1">
-                                                    <p class="truncate text-[11px] font-bold text-gray-900">Vaccination Up-to-Date</p>
-                                                    <p class="text-[10px] text-gray-500">Next FMD booster in 18 days</p>
-                                                </div>
+                                            <div class="col-span-2 text-right">
+                                                <span class="text-[10px] text-gray-400">Private</span>
                                             </div>
                                         </div>
 
-                                        <!-- Steps 1-3: Herd Registry & Add Animal -->
-                                        <div x-show="step >= 1 && step <= 3" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="space-y-2">
-                                            <div class="flex items-center justify-between mb-2">
-                                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Herd Registry</p>
-                                                <div
-                                                    class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold text-white transition-all shadow-xs"
-                                                    :class="step === 1 ? 'bg-emerald-600 scale-105 ring-2 ring-emerald-400 shadow-md' : 'bg-emerald-600'"
-                                                >
-                                                    <span>+ Add Animal</span>
-                                                </div>
+                                        <!-- Row 2 -->
+                                        <div class="grid grid-cols-12 gap-2 items-center py-2.5 hover:bg-stone-50/60 transition">
+                                            <div class="col-span-3 font-bold text-gray-900 flex items-center gap-1.5">
+                                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                                                TYLI-004
                                             </div>
-
-                                            <div class="demo-animal-card">
-                                                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-100 font-bold text-[10px] text-amber-800">
-                                                    🐮
-                                                </div>
-                                                <div class="min-w-0 flex-1">
-                                                    <p class="truncate text-[11px] font-bold text-gray-900">Zebu Bull • TYLI-001</p>
-                                                    <p class="text-[10px] text-gray-500">Cattle • 3 yrs • Soroti</p>
-                                                </div>
-                                                <span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold text-emerald-700">Healthy</span>
-                                            </div>
-
-                                            <div class="demo-animal-card">
-                                                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-100 font-bold text-[10px] text-sky-800">
-                                                    🐮
-                                                </div>
-                                                <div class="min-w-0 flex-1">
-                                                    <p class="truncate text-[11px] font-bold text-gray-900">Ankole Cow • TYLI-004</p>
-                                                    <p class="text-[10px] text-gray-500">Cattle • 5 yrs • Soroti</p>
-                                                </div>
-                                                <span class="rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-bold text-amber-700">For Sale</span>
-                                            </div>
-
-                                            <!-- New animal added appears at step 3 -->
-                                            <div x-show="step === 3" x-transition:enter="demo-card-appear" class="demo-animal-card highlighted">
-                                                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 font-bold text-[10px] text-emerald-800">
-                                                    🐐
-                                                </div>
-                                                <div class="min-w-0 flex-1">
-                                                    <p class="truncate text-[11px] font-bold text-gray-900">Boer Goat • TYLI-025</p>
-                                                    <p class="text-[10px] text-gray-500">Goat • 1 yr • Soroti</p>
-                                                </div>
-                                                <span class="demo-badge-pop rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-bold text-emerald-800">New ✓</span>
-                                            </div>
-
-                                            <!-- Step 2: Overlay Form for Adding Animal -->
-                                            <div
-                                                x-show="step === 2"
-                                                x-transition:enter="transition ease-out duration-150"
-                                                x-transition:enter-start="opacity-0 scale-95"
-                                                x-transition:enter-end="opacity-100 scale-100"
-                                                class="absolute inset-2 z-20 flex flex-col justify-between rounded-xl border border-emerald-200 bg-white/95 p-3.5 shadow-xl backdrop-blur-sm"
-                                            >
-                                                <div>
-                                                    <div class="flex items-center justify-between border-b border-gray-100 pb-1.5">
-                                                        <p class="text-[11px] font-bold text-gray-900">Register New Animal</p>
-                                                        <span class="text-[9px] font-semibold text-emerald-700">Farm Tag Scoped</span>
-                                                    </div>
-                                                    <div class="mt-2.5 space-y-1.5">
-                                                        <div class="rounded border border-emerald-300 bg-emerald-50/70 px-2 py-1 text-[10px] text-emerald-950 font-medium">
-                                                            Tag: <strong class="text-emerald-800">TYLI-025</strong>
-                                                        </div>
-                                                        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1 text-[10px] text-gray-700 font-medium">
-                                                            Species: <strong>Goat</strong> • Breed: <strong>Boer</strong>
-                                                        </div>
-                                                        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1 text-[10px] text-gray-700 font-medium">
-                                                            Sex: <strong>Male</strong> • Birth: <strong>May 2025</strong>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div
-                                                    class="w-full rounded-lg bg-emerald-600 py-1.5 text-center text-[11px] font-bold text-white shadow-sm ring-2 ring-emerald-400"
-                                                >
-                                                    Save to Herd Registry
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <!-- Steps 4-6: Marketplace Listing View -->
-                                        <div x-show="step >= 4" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" class="space-y-2.5">
-                                            <div class="flex items-center justify-between mb-1">
-                                                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Peer Marketplace</p>
-                                                <span class="text-[10px] font-semibold text-emerald-700">Teso Farmers</span>
-                                            </div>
-
-                                            <div class="demo-animal-card" :class="{ 'highlighted': step === 5 }">
-                                                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sky-100 font-bold text-[10px] text-sky-800">
-                                                    🐮
-                                                </div>
-                                                <div class="min-w-0 flex-1">
-                                                    <p class="truncate text-[11px] font-bold text-gray-900">Ankole Cow • TYLI-004</p>
-                                                    <p class="text-[10px] font-extrabold text-emerald-700">UGX 2,800,000</p>
-                                                </div>
-                                                <span
-                                                    class="rounded px-2 py-0.5 text-[9px] font-bold transition-all"
-                                                    :class="step >= 6 ? 'demo-badge-pop bg-emerald-600 text-white' : 'bg-gray-100 text-gray-600'"
-                                                    x-text="step >= 6 ? '🟢 Live' : 'Draft'"
-                                                >
+                                            <div class="col-span-4 text-gray-700 truncate">Ankole Cow • 5 yrs</div>
+                                            <div class="col-span-3">
+                                                <span class="inline-flex items-center rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800">
+                                                    ✓ Healthy
                                                 </span>
                                             </div>
-
-                                            <div class="demo-animal-card">
-                                                <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 font-bold text-[10px] text-emerald-800">
-                                                    🐐
-                                                </div>
-                                                <div class="min-w-0 flex-1">
-                                                    <p class="truncate text-[11px] font-bold text-gray-900">Boer Goat • TYLI-025</p>
-                                                    <p class="text-[10px] font-extrabold text-emerald-700">UGX 450,000</p>
-                                                </div>
-                                                <span class="rounded bg-emerald-600 px-2 py-0.5 text-[9px] font-bold text-white">🟢 Live</span>
-                                            </div>
-
-                                            <!-- Step 6: Confirmation toast -->
-                                            <div
-                                                x-show="step >= 6"
-                                                x-transition:enter="demo-card-appear"
-                                                class="rounded-lg border border-emerald-200 bg-emerald-50/90 p-2.5 flex items-center gap-2"
-                                            >
-                                                <svg class="h-4 w-4 shrink-0 text-emerald-600" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                                                </svg>
-                                                <p class="text-[10px] font-semibold text-emerald-900">Listing published! Buyers can now contact you directly.</p>
+                                            <div class="col-span-2 text-right">
+                                                <span class="inline-flex items-center rounded bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                                                    2.8M UGX
+                                                </span>
                                             </div>
                                         </div>
 
-                                        <!-- Fake Animated Cursor -->
-                                        <div
-                                            class="demo-cursor"
-                                            :class="{ 'clicking': clicking }"
-                                            :style="`top: ${cursorY}%; left: ${cursorX}%;`"
-                                            aria-hidden="true"
+                                        <!-- Row 3: Dynamically Inserted Record -->
+                                        <template x-if="newRecordAdded">
+                                            <div class="demo-row-enter grid grid-cols-12 gap-2 items-center py-2.5 rounded-md px-1 transition-all">
+                                                <div class="col-span-3 font-extrabold text-emerald-800 flex items-center gap-1.5">
+                                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-600 animate-ping"></span>
+                                                    TYLI-089
+                                                </div>
+                                                <div class="col-span-4 font-semibold text-gray-800 truncate">Friesian Heifer • 1 yr</div>
+                                                <div class="col-span-3">
+                                                    <span class="inline-flex items-center rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-900">
+                                                        ✓ FMD Booster
+                                                    </span>
+                                                </div>
+                                                <div class="col-span-2 text-right flex items-center justify-end gap-1">
+                                                    <!-- Market toggle button targeted by cursor -->
+                                                    <button
+                                                        id="btn-toggle-market"
+                                                        type="button"
+                                                        class="rounded px-2 py-0.5 text-[10px] font-extrabold transition-all"
+                                                        :class="marketListed ? 'bg-emerald-600 text-white shadow-xs' : 'bg-emerald-50 border border-emerald-300 text-emerald-800 hover:bg-emerald-100'"
+                                                    >
+                                                        <span x-text="marketListed ? '3.2M UGX' : 'List'"></span>
+                                                    </button>
+
+                                                    <!-- Share button targeted by cursor -->
+                                                    <button
+                                                        id="btn-share-record"
+                                                        type="button"
+                                                        class="rounded p-1 text-gray-400 hover:text-emerald-700 hover:bg-emerald-50"
+                                                        title="Share"
+                                                    >
+                                                        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
+
+                                    <!-- Share Confirmation Toast -->
+                                    <div
+                                        x-show="sharePillShown"
+                                        x-transition:enter="demo-modal-pop"
+                                        class="absolute bottom-3 right-3 left-3 rounded-lg border border-emerald-200 bg-white/95 p-2.5 shadow-lg backdrop-blur-sm flex items-center justify-between"
+                                    >
+                                        <div class="flex items-center gap-2">
+                                            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">✓</span>
+                                            <div>
+                                                <p class="text-[11px] font-bold text-gray-900">Verified Marketplace Listing Ready</p>
+                                                <p class="text-[10px] text-gray-500">QR Code generated • Direct WhatsApp inquiry enabled</p>
+                                            </div>
+                                        </div>
+                                        <span class="rounded bg-emerald-100 px-2 py-0.5 text-[9px] font-bold text-emerald-800">Active</span>
+                                    </div>
+
+                                    <!-- Notion-Style Property Drawer / Modal Dialog -->
+                                    <div
+                                        x-show="dialogOpen"
+                                        x-transition:enter="demo-modal-pop"
+                                        x-transition:leave="transition ease-in duration-100"
+                                        class="absolute inset-2 z-20 flex flex-col justify-between rounded-xl border border-emerald-200 bg-white/98 p-4 shadow-2xl backdrop-blur-md"
+                                    >
+                                        <div>
+                                            <div class="flex items-center justify-between border-b border-gray-100 pb-2">
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                                                    <h4 class="text-xs font-bold text-gray-900">New Herd Entry</h4>
+                                                </div>
+                                                <span class="text-[10px] font-semibold text-emerald-700">Arapai Farm Scope</span>
+                                            </div>
+
+                                            <div class="mt-3 space-y-2">
+                                                <div class="rounded-md border border-emerald-300 bg-emerald-50/80 px-2.5 py-1.5 text-[11px] text-emerald-950 flex items-center justify-between">
+                                                    <span class="text-gray-500 font-medium">Ear Tag:</span>
+                                                    <strong class="text-emerald-800 font-mono">TYLI-089</strong>
+                                                </div>
+                                                <div class="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] text-gray-800 flex items-center justify-between">
+                                                    <span class="text-gray-500 font-medium">Species & Breed:</span>
+                                                    <strong>Cattle • Friesian Cross</strong>
+                                                </div>
+                                                <div class="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1.5 text-[11px] text-gray-800 flex items-center justify-between">
+                                                    <span class="text-gray-500 font-medium">Medical History:</span>
+                                                    <strong class="text-emerald-700">FMD Booster Recorded ✓</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button
+                                            id="btn-save-record"
+                                            type="button"
+                                            class="w-full rounded-lg bg-emerald-700 py-2 text-center text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800"
+                                            :class="{ 'scale-95 ring-2 ring-emerald-400': clicking && step === 1 }"
                                         >
-                                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25))">
-                                                <path d="M3 2L17 9.5L10.5 11.5L8 18L3 2Z" fill="white" stroke="#111827" stroke-width="1.3" stroke-linejoin="round"/>
-                                            </svg>
+                                            Save & Sync to Registry →
+                                        </button>
+                                    </div>
+
+                                    <!-- Click Ripple Ring (originates at cursor tip) -->
+                                    <div
+                                        x-show="showRipple"
+                                        class="demo-click-ripple"
+                                        :style="`transform: translate3d(${rippleX}px, ${rippleY}px, 0);`"
+                                        aria-hidden="true"
+                                    ></div>
+
+                                    <!-- Notion/Linear Collaborative Cursor with Pixel-Perfect Target Coordinates -->
+                                    <div
+                                        class="demo-cursor"
+                                        :class="{ 'clicking': clicking }"
+                                        :style="`transform: translate3d(${cursorX}px, ${cursorY}px, 0);`"
+                                        aria-hidden="true"
+                                    >
+                                        <!-- Crisp SVG Arrow Pointer (tip at 0, 0) -->
+                                        <svg class="demo-cursor-pointer" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M4 2L20 11L12.5 13.5L9.5 21L4 2Z" fill="#047857" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/>
+                                        </svg>
+
+                                        <!-- Notion/Figma Collaborative User Tag Pill -->
+                                        <div class="demo-cursor-badge">
+                                            <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+                                            <span>Okello (Farm Manager)</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Window Footer / Status Bar -->
+                                <!-- Window Footer / Live Status Bar -->
                                 <div class="flex items-center justify-between border-t border-gray-100 bg-white px-4 py-2" aria-hidden="true">
                                     <div class="flex items-center gap-2">
                                         <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                         <span class="text-[10px] font-medium text-gray-600" x-text="statusText"></span>
                                     </div>
-                                    <!-- Step progress dots -->
                                     <div class="flex items-center gap-1">
-                                        <template x-for="i in 7" :key="i">
+                                        <template x-for="i in 5" :key="i">
                                             <span
                                                 class="h-1 rounded-full transition-all duration-300"
-                                                :class="(i - 1) === step ? 'w-3.5 bg-emerald-600' : 'w-1 bg-gray-200'"
+                                                :class="(i - 1) === step ? 'w-4 bg-emerald-600' : 'w-1 bg-gray-200'"
                                             ></span>
                                         </template>
                                     </div>
@@ -348,7 +358,7 @@
                             <!-- Live badge callout -->
                             <div class="mt-4 flex items-center justify-center gap-2">
                                 <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
-                                <span class="text-xs font-medium text-gray-500">Interactive preview of the Tulime Farm OS</span>
+                                <span class="text-xs font-medium text-gray-500">Interactive live simulation of the Tulime Farm OS</span>
                             </div>
                         </div>
                     </div>
