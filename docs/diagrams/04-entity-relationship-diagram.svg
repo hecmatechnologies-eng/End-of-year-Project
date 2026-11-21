@@ -253,8 +253,8 @@
 
   <!-- ==================== RELATIONSHIPS (CROW'S FOOT SYMBOLS) ==================== -->
 
-  <!-- 1. users (1) ---- owns ---- (0..N) animals -->
-  <!-- Line: (344, 168) -> (494, 168) -->
+  <!-- 1. users (1) to animals (0..N) owns -->
+  <!-- Line: (344, 168) to (494, 168) -->
   <line x1="344" y1="168" x2="494" y2="168" stroke="#000000" stroke-width="1.4"/>
   <!-- One and only one (||) at users side -->
   <line x1="354" y1="160" x2="354" y2="176" stroke="#000000" stroke-width="1.4"/>
@@ -265,8 +265,8 @@
   <line x1="480" y1="168" x2="494" y2="176" stroke="#000000" stroke-width="1.4"/>
   <text x="419" y="158" text-anchor="middle" font-size="10" font-style="italic" fill="#000000">owns</text>
 
-  <!-- 2. animals (1) ---- listed as ---- (0..1) listings -->
-  <!-- Line: (786, 168) -> (936, 168) -->
+  <!-- 2. animals (1) to listings (0..1) listed as -->
+  <!-- Line: (786, 168) to (936, 168) -->
   <line x1="786" y1="168" x2="936" y2="168" stroke="#000000" stroke-width="1.4"/>
   <!-- One and only one (||) at animals side -->
   <line x1="796" y1="160" x2="796" y2="176" stroke="#000000" stroke-width="1.4"/>
@@ -276,8 +276,8 @@
   <line x1="926" y1="160" x2="926" y2="176" stroke="#000000" stroke-width="1.4"/>
   <text x="861" y="158" text-anchor="middle" font-size="10" font-style="italic" fill="#000000">listed as</text>
 
-  <!-- 3. users (0..1) ---- records ---- (0..N) animal_activities -->
-  <!-- Line: (170, 346) -> (170, 460) -->
+  <!-- 3. users (0..1) to animal_activities (0..N) records -->
+  <!-- Line: (170, 346) to (170, 460) -->
   <line x1="170" y1="346" x2="170" y2="460" stroke="#000000" stroke-width="1.4"/>
   <!-- Zero or one (|o) at users side (nullable user_id) -->
   <line x1="162" y1="356" x2="178" y2="356" stroke="#000000" stroke-width="1.4"/>
@@ -288,8 +288,8 @@
   <line x1="170" y1="446" x2="178" y2="460" stroke="#000000" stroke-width="1.4"/>
   <text x="180" y="406" font-size="10" font-style="italic" fill="#000000">records</text>
 
-  <!-- 4. animals (0..1) ---- has ---- (0..N) animal_activities -->
-  <!-- Orthogonal path: (560, 366) -> (560, 418) -> (330, 418) -> (330, 460) -->
+  <!-- 4. animals (0..1) to animal_activities (0..N) has -->
+  <!-- Orthogonal path: (560, 366) to (560, 418) to (330, 418) to (330, 460) -->
   <path d="M 560 366 L 560 418 L 330 418 L 330 460" fill="none" stroke="#000000" stroke-width="1.4"/>
   <!-- Zero or one (|o) at animals side (nullable animal_id for farm maintenance) -->
   <line x1="552" y1="376" x2="568" y2="376" stroke="#000000" stroke-width="1.4"/>
@@ -300,8 +300,8 @@
   <line x1="330" y1="446" x2="338" y2="460" stroke="#000000" stroke-width="1.4"/>
   <text x="445" y="411" text-anchor="middle" font-size="10" font-style="italic" fill="#000000">has (optional)</text>
 
-  <!-- 5. users (1) ---- sends ---- (0..N) messages -->
-  <!-- Orthogonal path: (344, 300) -> (444, 300) -> (444, 626) -> (510, 626) -->
+  <!-- 5. users (1) to messages (0..N) sends -->
+  <!-- Orthogonal path: (344, 300) to (444, 300) to (444, 626) to (510, 626) -->
   <path d="M 344 300 L 444 300 L 444 626 L 510 626" fill="none" stroke="#000000" stroke-width="1.4"/>
   <!-- One and only one (||) at users side -->
   <line x1="354" y1="292" x2="354" y2="308" stroke="#000000" stroke-width="1.4"/>
@@ -312,8 +312,8 @@
   <line x1="496" y1="626" x2="510" y2="634" stroke="#000000" stroke-width="1.4"/>
   <text x="454" y="490" font-size="10" font-style="italic" fill="#000000">sends</text>
 
-  <!-- 6. listings (1) ---- receives ---- (0..N) messages -->
-  <!-- Orthogonal path: (980, 326) -> (980, 444) -> (690, 444) -> (690, 540) -->
+  <!-- 6. listings (1) to messages (0..N) receives -->
+  <!-- Orthogonal path: (980, 326) to (980, 444) to (690, 444) to (690, 540) -->
   <path d="M 980 326 L 980 444 L 690 444 L 690 540" fill="none" stroke="#000000" stroke-width="1.4"/>
   <!-- One and only one (||) at listings side -->
   <line x1="972" y1="336" x2="988" y2="336" stroke="#000000" stroke-width="1.4"/>
@@ -324,8 +324,8 @@
   <line x1="690" y1="526" x2="698" y2="540" stroke="#000000" stroke-width="1.4"/>
   <text x="835" y="437" text-anchor="middle" font-size="10" font-style="italic" fill="#000000">receives</text>
 
-  <!-- 7. listings (1) ---- includes ---- (0..N) listing_photos -->
-  <!-- Line: (1110, 326) -> (1110, 540) -->
+  <!-- 7. listings (1) to listing_photos (0..N) includes -->
+  <!-- Line: (1110, 326) to (1110, 540) -->
   <line x1="1110" y1="326" x2="1110" y2="540" stroke="#000000" stroke-width="1.4"/>
   <!-- One and only one (||) at listings side -->
   <line x1="1102" y1="336" x2="1118" y2="336" stroke="#000000" stroke-width="1.4"/>
