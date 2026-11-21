@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+  <defs>
+    <!-- Synchronous call: solid filled arrowhead -->
+    <marker id="sync" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <!-- Return message: open arrowhead -->
+    <marker id="ret" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#000000" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- White background & frame -->
+  <rect width="1280" height="960" fill="#FFFFFF"/>
+  <rect x="16" y="16" width="1248" height="928" fill="none" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- Title Block -->
+  <rect x="16" y="16" width="1248" height="54" fill="#F2F2F2" stroke="#000000" stroke-width="1.5"/>
+  <text x="640" y="39" text-anchor="middle" font-size="17" font-weight="700" fill="#000000">TULIME LIVESTOCK SYSTEM — PROCESS SEQUENCE DIAGRAM</text>
+  <text x="640" y="58" text-anchor="middle" font-size="11" fill="#333333">UML 2.5 Standard Notation • End-to-End Lifecycle: Herd Registration, Activity Logging, Marketplace Publishing, Public Browsing &amp; Sale Closure</text>
+
+  <!-- ==================== LIFELINE HEADERS ==================== -->
+  <!-- X positions: Farmer=110, Guest/Buyer=280, WebUI=480, Controllers=710, Actions=950, DB/Storage=1165 -->
+
+  <!-- Lifeline 1: Farmer (Actor) -->
+  <g transform="translate(110, 84)">
+    <circle cx="0" cy="8" r="7" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+    <line x1="0" y1="15" x2="0" y2="33" stroke="#000000" stroke-width="1.5"/>
+    <line x1="-11" y1="21" x2="11" y2="21" stroke="#000000" stroke-width="1.5"/>
+    <line x1="0" y1="33" x2="-9" y2="46" stroke="#000000" stroke-width="1.5"/>
+    <line x1="0" y1="33" x2="9" y2="46" stroke="#000000" stroke-width="1.5"/>
+    <text x="0" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000000">Farmer</text>
+  </g>
+
+  <!-- Lifeline 2: Guest / Buyer (Actor) -->
+  <g transform="translate(280, 84)">
+    <circle cx="0" cy="8" r="7" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+    <line x1="0" y1="15" x2="0" y2="33" stroke="#000000" stroke-width="1.5"/>
+    <line x1="-11" y1="21" x2="11" y2="21" stroke="#000000" stroke-width="1.5"/>
+    <line x1="0" y1="33" x2="-9" y2="46" stroke="#000000" stroke-width="1.5"/>
+    <line x1="0" y1="33" x2="9" y2="46" stroke="#000000" stroke-width="1.5"/>
+    <text x="0" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000000">Guest / Buyer</text>
+  </g>
+
+  <!-- Lifeline 3: Web UI -->
+  <rect x="405" y="96" width="150" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="480" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000000">:Web UI</text>
+  <text x="480" y="131" text-anchor="middle" font-size="9.5" fill="#333333">(Blade / Alpine.js)</text>
+
+  <!-- Lifeline 4: Controllers & Requests -->
+  <rect x="625" y="96" width="170" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="710" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000000">:Controllers</text>
+  <text x="710" y="131" text-anchor="middle" font-size="9.5" fill="#333333">(Policies &amp; FormRequests)</text>
+
+  <!-- Lifeline 5: Domain Actions -->
+  <rect x="870" y="96" width="160" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="950" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000000">:Domain Actions</text>
+  <text x="950" y="131" text-anchor="middle" font-size="9.5" fill="#333333">(Business Logic)</text>
+
+  <!-- Lifeline 6: Database & Storage -->
+  <rect x="1085" y="96" width="160" height="44" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text x="1165" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000000">:Database &amp; Storage</text>
+  <text x="1165" y="131" text-anchor="middle" font-size="9.5" fill="#333333">(SQL + Public Disk)</text>
+
+  <!-- ==================== DASHED LIFELINES ==================== -->
+  <line x1="110" y1="152" x2="110" y2="878" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <line x1="280" y1="152" x2="280" y2="878" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <line x1="480" y1="140" x2="480" y2="878" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <line x1="710" y1="140" x2="710" y2="878" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <line x1="950" y1="140" x2="950" y2="878" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <line x1="1165" y1="140" x2="1165" y2="878" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+
+  <!-- ==================== PHASE 1: REGISTER ANIMAL ==================== -->
+  <rect x="44" y="164" width="1194" height="114" fill="none" stroke="#000000" stroke-width="1.1"/>
+  <polygon points="44,164 218,164 218,179 208,186 44,186" fill="#F2F2F2" stroke="#000000" stroke-width="1.1"/>
+  <text x="52" y="179" font-size="10" font-weight="700" fill="#000000">1. Herd Registration</text>
+
+  <!-- Activation bars Phase 1 -->
+  <rect x="474" y="198" width="12" height="66" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="206" width="12" height="48" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="218" width="12" height="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="110" y1="202" x2="472" y2="202" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="290" y="196" text-anchor="middle" font-size="9.5" fill="#000000">1.1 Submit animal form (tag, species, breed)</text>
+
+  <line x1="486" y1="212" x2="702" y2="212" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="206" text-anchor="middle" font-size="9.5" fill="#000000">POST /me/animals (AnimalRequest)</text>
+
+  <line x1="716" y1="224" x2="1157" y2="224" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="936" y="218" text-anchor="middle" font-size="9.5" fill="#000000">INSERT INTO animals (status = Alive)</text>
+
+  <line x1="1159" y1="242" x2="718" y2="242" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="936" y="237" text-anchor="middle" font-size="9" fill="#333333">Animal record persisted</text>
+
+  <line x1="704" y1="254" x2="488" y2="254" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <line x1="474" y1="262" x2="112" y2="262" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="290" y="257" text-anchor="middle" font-size="9" fill="#333333">Redirect to Animal Profile</text>
+
+  <!-- ==================== PHASE 2: ACTIVITY LOGGING (ALT FRAGMENT) ==================== -->
+  <rect x="44" y="292" width="1194" height="178" fill="none" stroke="#000000" stroke-width="1.2"/>
+  <polygon points="44,292 100,292 100,307 90,314 44,314" fill="#F2F2F2" stroke="#000000" stroke-width="1.2"/>
+  <text x="53" y="307" font-size="10.5" font-weight="700" fill="#000000">alt</text>
+  <text x="112" y="307" font-size="10" font-weight="700" fill="#000000">2. Activity Logging — [Clinical: Vaccination / Treatment]</text>
+
+  <!-- Activation bars Phase 2A -->
+  <rect x="474" y="324" width="12" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="330" width="12" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="944" y="338" width="12" height="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="346" width="12" height="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="110" y1="328" x2="472" y2="328" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="290" y="322" text-anchor="middle" font-size="9.5" fill="#000000">2.1 Log vaccination (animal_id, drug, disease, booster)</text>
+
+  <line x1="486" y1="336" x2="702" y2="336" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="331" text-anchor="middle" font-size="9.5" fill="#000000">POST /activities</text>
+
+  <line x1="716" y1="344" x2="942" y2="344" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="829" y="339" text-anchor="middle" font-size="9.5" fill="#000000">RecordAnimalActivity::handle(animal, data)</text>
+
+  <line x1="956" y1="352" x2="1157" y2="352" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="1056" y="347" text-anchor="middle" font-size="9.5" fill="#000000">INSERT animal_activities</text>
+
+  <line x1="1159" y1="364" x2="958" y2="364" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <line x1="944" y1="370" x2="718" y2="370" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <line x1="704" y1="376" x2="112" y2="376" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+
+  <!-- Alt Divider -->
+  <line x1="44" y1="390" x2="1238" y2="390" stroke="#000000" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="56" y="405" font-size="10" font-weight="700" fill="#000000">[Farm Maintenance (Farm-Wide)]</text>
+
+  <!-- Activation bars Phase 2B -->
+  <rect x="474" y="414" width="12" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="420" width="12" height="36" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="944" y="426" width="12" height="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="432" width="12" height="14" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="110" y1="418" x2="472" y2="418" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="290" y="413" text-anchor="middle" font-size="9.5" fill="#000000">2.2 Log maintenance (category, location, materials)</text>
+
+  <line x1="486" y1="426" x2="702" y2="426" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="421" text-anchor="middle" font-size="9.5" fill="#000000">POST /activities (animal_id = null)</text>
+
+  <line x1="716" y1="432" x2="942" y2="432" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="829" y="427" text-anchor="middle" font-size="9.5" fill="#000000">RecordAnimalActivity::handle(null, data)</text>
+
+  <line x1="956" y1="438" x2="1157" y2="438" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="1056" y="433" text-anchor="middle" font-size="9.5" fill="#000000">INSERT (metadata JSON)</text>
+
+  <line x1="1159" y1="450" x2="112" y2="450" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="594" y="463" text-anchor="middle" font-size="9" fill="#333333">Ledger updated with Farm-wide maintenance entry</text>
+
+  <!-- ==================== PHASE 3: MARKETPLACE PUBLISH & PUBLIC BROWSE ==================== -->
+  <rect x="44" y="484" width="1194" height="176" fill="none" stroke="#000000" stroke-width="1.1"/>
+  <polygon points="44,484 316,484 316,499 306,506 44,506" fill="#F2F2F2" stroke="#000000" stroke-width="1.1"/>
+  <text x="52" y="499" font-size="10" font-weight="700" fill="#000000">3. Marketplace Listing &amp; Public Browsing</text>
+
+  <!-- Publish listing -->
+  <rect x="474" y="518" width="12" height="58" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="524" width="12" height="46" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="944" y="532" width="12" height="32" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="540" width="12" height="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="110" y1="522" x2="472" y2="522" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="290" y="516" text-anchor="middle" font-size="9.5" fill="#000000">3.1 Publish animal for sale (asking_price, photos)</text>
+
+  <line x1="486" y1="530" x2="702" y2="530" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="525" text-anchor="middle" font-size="9.5" fill="#000000">POST /marketplace (auth)</text>
+
+  <line x1="716" y1="538" x2="942" y2="538" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="829" y="533" text-anchor="middle" font-size="9.5" fill="#000000">CreateListing + StoreListingPhotos</text>
+
+  <line x1="956" y1="546" x2="1157" y2="546" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="1056" y="541" text-anchor="middle" font-size="9.5" fill="#000000">INSERT listings + Save photos</text>
+
+  <line x1="1159" y1="564" x2="112" y2="564" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="290" y="575" text-anchor="middle" font-size="9" fill="#333333">Listing live on marketplace</text>
+
+  <!-- Public Guest Browse -->
+  <rect x="474" y="592" width="12" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="600" width="12" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="610" width="12" height="18" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="280" y1="598" x2="472" y2="598" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="376" y="592" text-anchor="middle" font-size="9.5" fill="#000000">3.2 Browse /marketplace (public)</text>
+
+  <line x1="486" y1="606" x2="702" y2="606" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="601" text-anchor="middle" font-size="9.5" fill="#000000">GET /marketplace?species=&amp;district=</text>
+
+  <line x1="716" y1="614" x2="1157" y2="614" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="936" y="609" text-anchor="middle" font-size="9.5" fill="#000000">SELECT active listings + animal + owner + photos</text>
+
+  <line x1="1159" y1="628" x2="718" y2="628" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <line x1="704" y1="638" x2="282" y2="638" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="490" y="651" text-anchor="middle" font-size="9" fill="#333333">Render Public Marketplace &amp; Seller Contact Details</text>
+
+  <!-- ==================== PHASE 4: BUYER INQUIRY & SALE CLOSURE ==================== -->
+  <rect x="44" y="674" width="1194" height="190" fill="none" stroke="#000000" stroke-width="1.1"/>
+  <polygon points="44,674 342,674 342,689 332,696 44,696" fill="#F2F2F2" stroke="#000000" stroke-width="1.1"/>
+  <text x="52" y="689" font-size="10" font-weight="700" fill="#000000">4. Authenticated Inquiry &amp; Transactional Sale</text>
+
+  <!-- Buyer Inquiry -->
+  <rect x="474" y="706" width="12" height="52" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="714" width="12" height="38" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="944" y="720" width="12" height="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="726" width="12" height="14" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="280" y1="712" x2="472" y2="712" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="376" y="706" text-anchor="middle" font-size="9.5" fill="#000000">4.1 Sign in &amp; post question</text>
+
+  <line x1="486" y1="720" x2="702" y2="720" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="715" text-anchor="middle" font-size="9.5" fill="#000000">POST /marketplace/{id}/messages</text>
+
+  <line x1="716" y1="726" x2="942" y2="726" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="829" y="721" text-anchor="middle" font-size="9.5" fill="#000000">SendListingMessage::handle()</text>
+
+  <line x1="956" y1="732" x2="1157" y2="732" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="1056" y="727" text-anchor="middle" font-size="9.5" fill="#000000">INSERT messages</text>
+
+  <line x1="1159" y1="748" x2="282" y2="748" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+
+  <!-- Sale Closure -->
+  <rect x="474" y="772" width="12" height="72" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="704" y="780" width="12" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="944" y="788" width="12" height="42" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <rect x="1159" y="796" width="12" height="26" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+
+  <line x1="110" y1="778" x2="472" y2="778" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="290" y="772" text-anchor="middle" font-size="9.5" fill="#000000">4.2 Record Sale activity (type = Sale, amount)</text>
+
+  <line x1="486" y1="786" x2="702" y2="786" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="594" y="781" text-anchor="middle" font-size="9.5" fill="#000000">POST /me/animals/{id}/activities</text>
+
+  <line x1="716" y1="794" x2="942" y2="794" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="829" y="789" text-anchor="middle" font-size="9.5" fill="#000000">RecordAnimalActivity::handle() [TX]</text>
+
+  <line x1="956" y1="804" x2="1157" y2="804" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="1056" y="799" text-anchor="middle" font-size="9.5" fill="#000000">INSERT sale + UPDATE animals/listings = Sold</text>
+
+  <line x1="1159" y1="822" x2="958" y2="822" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <line x1="944" y1="830" x2="718" y2="830" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <line x1="704" y1="838" x2="112" y2="838" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="290" y="852" text-anchor="middle" font-size="9" fill="#333333">Animal marked Sold &amp; Marketplace listing closed</text>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="44" y="894" width="1194" height="36" fill="#F2F2F2" stroke="#000000" stroke-width="1"/>
+  <text x="60" y="916" font-size="10.5" font-weight="700" fill="#000000">UML 2.5 LEGEND:</text>
+
+  <!-- Lifeline -->
+  <line x1="184" y1="902" x2="184" y2="922" stroke="#000000" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="196" y="916" font-size="10" fill="#000000">Lifeline</text>
+
+  <!-- Activation bar -->
+  <rect x="260" y="902" width="10" height="20" fill="#FFFFFF" stroke="#000000" stroke-width="1.2"/>
+  <text x="278" y="916" font-size="10" fill="#000000">Execution / Activation Bar</text>
+
+  <!-- Sync message -->
+  <line x1="436" y1="912" x2="478" y2="912" stroke="#000000" stroke-width="1.2" marker-end="url(#sync)"/>
+  <text x="486" y="916" font-size="10" fill="#000000">Synchronous Call</text>
+
+  <!-- Return message -->
+  <line x1="606" y1="912" x2="648" y2="912" stroke="#000000" stroke-width="1.1" stroke-dasharray="4,3" marker-end="url(#ret)"/>
+  <text x="656" y="916" font-size="10" fill="#000000">Return / Response</text>
+
+  <!-- Combined fragment -->
+  <rect x="780" y="903" width="32" height="18" fill="none" stroke="#000000" stroke-width="1.1"/>
+  <polygon points="780,903 796,903 796,910 792,913 780,913" fill="#F2F2F2" stroke="#000000" stroke-width="0.9"/>
+  <text x="820" y="916" font-size="10" fill="#000000">Combined Fragment (alt / Phase)</text>
+
+  <!-- TX note -->
+  <text x="1032" y="916" font-size="10" font-weight="700" fill="#000000">[TX]</text>
+  <text x="1058" y="916" font-size="10" fill="#000000">= Atomic DB Transaction</text>
+</svg>
