@@ -16,3 +16,8 @@ Standard Gane-Sarson notation showing External Entities (`E1`, `E2`), Processes 
 Standard UML 2.5 sequence diagram covering Herd Registration, Activity Logging (Clinical vs. Farm Maintenance), Marketplace Publishing, Public Browsing, Buyer Inquiries, and Transactional Sale Closure.
 
 ![Process Sequence Diagram](./03-process-sequence-diagram.svg)
+
+## 4. Entity-Relationship Diagram (ERD)
+Database entities, attributes, keys, and relationships across `users`, `animals`, `animal_activities`, `listings`, `listing_photos`, and `messages`.
+
+![Entity-Relationship Diagram](./04-entity-relationship-diagram.svg)
