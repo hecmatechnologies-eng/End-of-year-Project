@@ -79,4 +79,36 @@ class AnimalActivityFactory extends Factory
             'amount' => fake()->numberBetween(150000, 2500000),
         ]);
     }
+
+    /**
+     * Indicate that the activity is a farm maintenance task (not linked to a specific animal).
+     */
+    public function farmMaintenance(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'type' => ActivityType::FarmMaintenance,
+            'animal_id' => null,
+            'amount' => fake()->numberBetween(20000, 350000),
+            'administered_by' => fake()->name(),
+            'next_due_date' => fake()->optional()->dateTimeBetween('now', '+3 months'),
+            'metadata' => [
+                'category' => fake()->randomElement([
+                    'Fence & Paddock Repair',
+                    'Kraal & Pen Cleaning',
+                    'Water System & Borehole',
+                    'Dip Tank & Cattle Crush',
+                    'Feed & Pasture Management',
+                ]),
+                'location' => fake()->randomElement(['East Paddock', 'Main Kraal', 'Cattle Crush', 'Borehole Station']),
+                'materials' => fake()->randomElement(['Barbed wire and treated posts', '20L acaricide concentrate', 'PVC pipe fittings', 'Cement and gravel']),
+            ],
+            'notes' => fake()->randomElement([
+                'Repaired the cattle crush and loading ramp.',
+                'Cleared waterlogged paddocks after heavy rains.',
+                'Serviced the water pump and storage tank.',
+                'Erected new fence line along the eastern pasture boundary.',
+                'Sprayed kraals and holding pens with acaricide.',
+            ]),
+        ]);
+    }
 }

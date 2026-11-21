@@ -16,13 +16,44 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="bg-stone-50/70 font-sans text-gray-900 antialiased selection:bg-emerald-500 selection:text-white">
-        <!-- Vertical Side Nav App Shell (Side-by-side on lg+ screens) -->
-        <div class="min-h-screen flex flex-col lg:flex-row">
-            <!-- Vertical Navigation Sidebar (Desktop sticky sidebar + Mobile drawer) -->
-            @include('layouts.navigation')
+        @auth
+            <!-- Vertical Side Nav App Shell (Side-by-side on lg+ screens) -->
+            <div class="min-h-screen flex flex-col lg:flex-row">
+                <!-- Vertical Navigation Sidebar (Desktop sticky sidebar + Mobile drawer) -->
+                @include('layouts.navigation')
 
-            <!-- Main App Content Column -->
-            <div class="flex-1 flex flex-col min-w-0">
+                <!-- Main App Content Column -->
+                <div class="flex-1 flex flex-col min-w-0">
+        @else
+            <!-- Public Top Navigation Shell for unauthenticated visitors -->
+            <div class="min-h-screen flex flex-col">
+                <header class="sticky top-0 z-50 border-b border-emerald-100/70 bg-white/90 backdrop-blur-md">
+                    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+                        <a href="{{ route('home') }}" class="group flex items-center gap-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2">
+                            <x-application-logo class="h-9 w-9 transition-transform group-hover:scale-105" />
+                            <span class="leading-tight">
+                                <span class="block text-lg font-bold tracking-tight text-gray-900">Tulime</span>
+                                <span class="block text-[10px] font-semibold uppercase tracking-widest text-emerald-700">Livestock System</span>
+                            </span>
+                        </a>
+
+                        <nav class="flex items-center gap-2 sm:gap-3">
+                            <a href="{{ route('listings.index') }}" class="vibe-btn vibe-btn-ghost vibe-btn-sm text-emerald-700 font-semibold">
+                                Marketplace
+                            </a>
+                            <a href="{{ route('login') }}" class="vibe-btn vibe-btn-secondary vibe-btn-sm">
+                                Log in
+                            </a>
+                            <a href="{{ route('register') }}" class="vibe-btn vibe-btn-primary vibe-btn-sm">
+                                Create account
+                            </a>
+                        </nav>
+                    </div>
+                </header>
+
+                <!-- Main App Content Column -->
+                <div class="flex-1 flex flex-col min-w-0">
+        @endauth
                 <!-- Page Heading Slot -->
                 @isset($header)
                     <header class="border-b border-gray-200/80 bg-white/70 backdrop-blur-xs transition">

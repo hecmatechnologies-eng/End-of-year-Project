@@ -1,11 +1,6 @@
 <x-guest-layout>
     <div class="mb-6">
-        <div class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200/90 bg-emerald-50/80 px-2.5 py-0.5 text-xs font-semibold text-emerald-800 shadow-xs mb-3">
-            <span class="flex h-1.5 w-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-            <span>Farmer Portal Access</span>
-        </div>
         <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">Welcome back</h1>
-        <p class="mt-1 text-sm text-gray-600">Log in with your email or phone number to manage your animals and live listings.</p>
     </div>
 
     <!-- Session Status -->
@@ -114,7 +109,7 @@
                 type="submit"
                 class="vibe-btn vibe-btn-primary vibe-btn-lg w-full tactile-press shadow-sm"
             >
-                <span>Sign in to Farm OS</span>
+                <span>Sign in</span>
                 <svg class="h-4 w-4 shrink-0" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>

@@ -75,7 +75,6 @@
                                         <h3 class="truncate text-base font-semibold text-gray-900">{{ $animal->name ?: 'Unnamed animal' }}</h3>
                                         <p class="mt-1 text-sm font-medium text-emerald-700">{{ $animal->tag_number }}</p>
                                     </div>
-                                    <span class="shrink-0 text-xs text-gray-400">{{ $animal->activities_count }} activities</span>
                                 </div>
 
                                 <dl class="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">

@@ -26,7 +26,14 @@ class FarmActivityController extends Controller
         $onlyDue = $request->boolean('due');
 
         $baseQuery = AnimalActivity::query()
-            ->whereHas('animal', fn (Builder $q) => $q->where('user_id', $user->id));
+            ->where(function (Builder $q) use ($user): void {
+                // Include animal-linked activities owned by this farmer
+                $q->whereHas('animal', fn (Builder $a) => $a->where('user_id', $user->id))
+                  // Also include farm maintenance activities (no animal) recorded by this user
+                    ->orWhere(function (Builder $m) use ($user): void {
+                        $m->whereNull('animal_id')->where('user_id', $user->id);
+                    });
+            });
 
         // Stats summary for the farmer's herd
         $stats = [
@@ -34,6 +41,7 @@ class FarmActivityController extends Controller
             'vaccinations' => (clone $baseQuery)->where('type', ActivityType::Vaccination->value)->count(),
             'treatments' => (clone $baseQuery)->where('type', ActivityType::Treatment->value)->count(),
             'sales' => (clone $baseQuery)->where('type', ActivityType::Sale->value)->count(),
+            'maintenance' => (clone $baseQuery)->where('type', ActivityType::FarmMaintenance->value)->count(),
             'upcoming_due' => (clone $baseQuery)->upcomingDue(30)->count(),
         ];
 
@@ -89,11 +97,16 @@ class FarmActivityController extends Controller
     public function store(AnimalActivityRequest $request, RecordAnimalActivity $recordAnimalActivity): RedirectResponse
     {
         $user = $request->user();
-        $animal = $user->animals()
-            ->where('status', AnimalStatus::Alive->value)
-            ->findOrFail($request->integer('animal_id'));
+        $validated = $request->validated();
 
-        $recordAnimalActivity->handle($animal, $request->validated(), $user);
+        $animal = null;
+        if (($validated['type'] ?? null) !== ActivityType::FarmMaintenance->value) {
+            $animal = $user->animals()
+                ->where('status', AnimalStatus::Alive->value)
+                ->findOrFail($request->integer('animal_id'));
+        }
+
+        $recordAnimalActivity->handle($animal, $validated, $user);
 
         return redirect()->route('activities.index')->with('status', 'Activity successfully recorded in farm ledger.');
     }

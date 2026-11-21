@@ -8,7 +8,6 @@
         </div>
 
         <h1 class="text-2xl font-extrabold tracking-tight text-gray-900">Create your account</h1>
-        <p class="mt-1 text-sm text-gray-600">Enter your credentials. Your farm profile and district can be set up immediately after.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-4">

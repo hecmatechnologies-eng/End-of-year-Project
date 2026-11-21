@@ -152,6 +152,11 @@
                             <x-primary-button>Post comment</x-primary-button>
                         </div>
                     </form>
+                @elseif (Auth::guest())
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gray-200 bg-stone-50 p-4 text-sm text-gray-700">
+                        <span>Sign in as a farmer to ask the seller a question.</span>
+                        <a href="{{ route('login') }}" class="font-semibold text-emerald-700 hover:text-emerald-900">Sign in &rarr;</a>
+                    </div>
                 @elseif (! $isOwner)
                     <p class="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
                         @if ($listing->status !== \App\Enums\ListingStatus::Active)

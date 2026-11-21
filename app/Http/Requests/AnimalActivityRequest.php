@@ -33,10 +33,18 @@ class AnimalActivityRequest extends FormRequest
             'batch_number' => ['nullable', 'string', 'max:60'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'metadata' => ['nullable', 'array'],
+            'metadata.category' => ['nullable', 'required_if:type,farm_maintenance', 'string', 'max:100'],
+            'metadata.location' => ['nullable', 'string', 'max:120'],
+            'metadata.materials' => ['nullable', 'string', 'max:200'],
         ];
 
         if (! $this->route('animal')) {
-            $rules['animal_id'] = ['required', 'integer', 'exists:animals,id'];
+            $animalRequired = $this->input('type') !== ActivityType::FarmMaintenance->value;
+            $rules['animal_id'] = array_filter([
+                $animalRequired ? 'required' : 'nullable',
+                'integer',
+                'exists:animals,id',
+            ]);
         }
 
         return $rules;

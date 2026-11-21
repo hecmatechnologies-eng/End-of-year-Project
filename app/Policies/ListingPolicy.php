@@ -9,14 +9,14 @@ use App\Models\User;
 class ListingPolicy
 {
     /**
-     * Every authenticated farmer can browse the marketplace.
+     * Anyone (including guests) can browse the marketplace.
      */
-    public function viewAny(User $user): bool
+    public function viewAny(?User $user): bool
     {
         return true;
     }
 
-    public function view(User $user, Listing $listing): bool
+    public function view(?User $user, Listing $listing): bool
     {
         return true;
     }

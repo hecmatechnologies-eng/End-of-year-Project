@@ -17,12 +17,13 @@ class RecordAnimalActivity
      *
      * @param  array<string, mixed>  $data
      */
-    public function handle(Animal $animal, array $data, User $recordedBy): AnimalActivity
+    public function handle(?Animal $animal, array $data, User $recordedBy): AnimalActivity
     {
         return DB::transaction(function () use ($animal, $data, $recordedBy): AnimalActivity {
             $type = ActivityType::from($data['type']);
 
-            $activity = $animal->activities()->create([
+            $attributes = [
+                'animal_id' => $animal?->id,
                 'user_id' => $recordedBy->id,
                 'type' => $type,
                 'disease' => $data['disease'] ?? null,
@@ -35,9 +36,13 @@ class RecordAnimalActivity
                 'batch_number' => $data['batch_number'] ?? null,
                 'notes' => $data['notes'] ?? null,
                 'metadata' => $data['metadata'] ?? null,
-            ]);
+            ];
 
-            if ($type === ActivityType::Sale) {
+            $activity = $animal instanceof Animal
+                ? $animal->activities()->create($attributes)
+                : AnimalActivity::create($attributes);
+
+            if ($animal instanceof Animal && $type === ActivityType::Sale) {
                 $animal->update(['status' => AnimalStatus::Sold]);
 
                 $animal->listing?->update([

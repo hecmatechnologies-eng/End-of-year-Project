@@ -7,6 +7,7 @@ enum ActivityType: string
     case Vaccination = 'vaccination';
     case Treatment = 'treatment';
     case Sale = 'sale';
+    case FarmMaintenance = 'farm_maintenance';
 
     public function label(): string
     {
@@ -14,6 +15,7 @@ enum ActivityType: string
             self::Vaccination => 'Vaccination',
             self::Treatment => 'Treatment',
             self::Sale => 'Sale',
+            self::FarmMaintenance => 'Farm Maintenance',
         };
     }
 }

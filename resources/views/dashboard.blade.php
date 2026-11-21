@@ -87,7 +87,7 @@
                                         <p class="mt-2 text-xs text-gray-500">
                                             {{ $animal->species->label() }}{{ $animal->breed ? ' · '.$animal->breed : '' }}
                                         </p>
-                                        <p class="mt-1 text-xs text-gray-500">{{ $animal->activities_count ?? 0 }} activities</p>
+
                                     </div>
                                 </a>
                             @endforeach
@@ -113,9 +113,18 @@
                                         <x-enum-badge :value="$activity->type" />
 
                                         <div class="min-w-0">
-                                            <a href="{{ route('animals.show', $activity->animal) }}" class="truncate text-sm font-medium text-gray-800 hover:text-emerald-700">
-                                                {{ $activity->animal->name ?: $activity->animal->tag_number }}
-                                            </a>
+                                            @if ($activity->animal)
+                                                <a href="{{ route('animals.show', $activity->animal) }}" class="truncate text-sm font-medium text-gray-800 hover:text-emerald-700">
+                                                    {{ $activity->animal->name ?: $activity->animal->tag_number }}
+                                                </a>
+                                            @else
+                                                <a href="{{ route('activities.index', ['type' => \App\Enums\ActivityType::FarmMaintenance->value]) }}" class="truncate text-sm font-medium text-gray-800 hover:text-emerald-700">
+                                                    {{ data_get($activity->metadata, 'category') ?: 'Farm Maintenance' }}
+                                                    @if (data_get($activity->metadata, 'location'))
+                                                        <span class="text-gray-500 font-normal">· {{ data_get($activity->metadata, 'location') }}</span>
+                                                    @endif
+                                                </a>
+                                            @endif
                                             <p class="mt-0.5 text-xs text-gray-500">
                                                 {{ $activity->occurred_on->format('d M Y') }}
                                                 @if ($activity->amount !== null)

@@ -17,9 +17,32 @@ class MarketplaceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guests_cannot_browse_the_marketplace(): void
+    public function test_guests_can_browse_and_view_the_marketplace(): void
     {
-        $this->get(route('listings.index'))->assertRedirect(route('login'));
+        $animal = Animal::factory()->create(['tag_number' => 'PUBLIC-100']);
+        $listing = Listing::factory()->for($animal)->create();
+
+        $this->get(route('listings.index'))
+            ->assertOk()
+            ->assertSee('PUBLIC-100')
+            ->assertSee('Sign in to sell');
+
+        $this->get(route('listings.show', $listing))
+            ->assertOk()
+            ->assertSee('PUBLIC-100')
+            ->assertSee('Sign in as a farmer to ask the seller a question.');
+    }
+
+    public function test_guests_cannot_create_manage_or_message_listings(): void
+    {
+        $listing = Listing::factory()->create();
+
+        $this->get(route('listings.create'))->assertRedirect(route('login'));
+        $this->post(route('listings.store'), [])->assertRedirect(route('login'));
+        $this->get(route('listings.edit', $listing))->assertRedirect(route('login'));
+        $this->put(route('listings.update', $listing), [])->assertRedirect(route('login'));
+        $this->delete(route('listings.destroy', $listing))->assertRedirect(route('login'));
+        $this->post(route('listings.messages.store', $listing), ['body' => 'Hello'])->assertRedirect(route('login'));
     }
 
     public function test_the_marketplace_only_shows_active_listings(): void

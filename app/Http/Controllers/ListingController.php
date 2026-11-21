@@ -100,21 +100,22 @@ class ListingController extends Controller
 
         $listing->load(['animal.owner', 'photos', 'messages.sender']);
 
-        $isOwner = $request->user()->id === $listing->animal->user_id;
+        $user = $request->user();
+        $isOwner = $user !== null && $user->id === $listing->animal->user_id;
         $unreadMessageIds = collect();
 
         if ($isOwner) {
             $unreadMessageIds = $listing->messages
-                ->filter(fn ($message) => $message->isUnread() && $message->sender_id !== $request->user()->id)
+                ->filter(fn ($message) => $message->isUnread() && $message->sender_id !== $user->id)
                 ->pluck('id');
 
-            $this->markMessagesRead->handle($listing, $request->user());
+            $this->markMessagesRead->handle($listing, $user);
         }
 
         return view('listings.show', [
             'listing' => $listing,
             'isOwner' => $isOwner,
-            'canMessage' => $request->user()->can('message', $listing),
+            'canMessage' => $user !== null && $user->can('message', $listing),
             'unreadMessageIds' => $unreadMessageIds,
         ]);
     }

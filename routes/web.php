@@ -11,6 +11,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => view('welcome'))->name('home');
+Route::get('/marketplace', [ListingController::class, 'index'])->name('listings.index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
@@ -27,6 +28,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::resource('marketplace', ListingController::class)
+        ->except(['index', 'show'])
         ->parameters(['marketplace' => 'listing'])
         ->names('listings');
 
@@ -42,5 +44,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/marketplace/{listing}', [ListingController::class, 'show'])->name('listings.show');
 
 require __DIR__.'/auth.php';

@@ -16,6 +16,7 @@ $color = match (true) {
         \App\Enums\ActivityType::Vaccination => 'green',
         \App\Enums\ActivityType::Treatment => 'yellow',
         \App\Enums\ActivityType::Sale => 'blue',
+        \App\Enums\ActivityType::FarmMaintenance => 'gray',
     },
     default => 'gray',
 };

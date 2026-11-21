@@ -189,7 +189,10 @@
                                             <div class="mt-2.5 flex flex-wrap gap-2 text-xs">
                                                 @if ($activity->drug_administered)
                                                     <span class="inline-flex items-center gap-1 rounded-md bg-stone-100 px-2 py-0.5 font-medium text-stone-800">
-                                                        💊 {{ $activity->drug_administered }}
+                                                        <svg class="h-3.5 w-3.5 shrink-0 text-stone-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                                                        </svg>
+                                                        <span>{{ $activity->drug_administered }}</span>
                                                         @if ($activity->dosage)
                                                             <span class="text-stone-500">({{ $activity->dosage }})</span>
                                                         @endif
@@ -198,7 +201,10 @@
 
                                                 @if ($activity->administered_by)
                                                     <span class="inline-flex items-center gap-1 rounded-md bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
-                                                        👨‍⚕️ {{ $activity->administered_by }}
+                                                        <svg class="h-3.5 w-3.5 shrink-0 text-stone-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                                        </svg>
+                                                        <span>{{ $activity->administered_by }}</span>
                                                     </span>
                                                 @endif
 
@@ -210,7 +216,10 @@
 
                                                 @if ($activity->next_due_date)
                                                     <span class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-semibold {{ $activity->isOverdue() ? 'bg-red-100 text-red-800' : ($activity->isDueSoon() ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800') }}">
-                                                        📅 Next Booster: {{ $activity->next_due_date->format('d M Y') }}
+                                                        <svg class="h-3.5 w-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                                        </svg>
+                                                        <span>Next Booster: {{ $activity->next_due_date->format('d M Y') }}</span>
                                                         @if ($activity->isOverdue())
                                                             <span class="text-[10px] font-bold uppercase">(Overdue)</span>
                                                         @elseif ($activity->isDueSoon())
@@ -260,7 +269,9 @@
                                 <x-input-label for="type" :value="__('Activity type')" />
                                 <select id="type" name="type" x-model="type" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-emerald-500 focus:ring-emerald-500" required>
                                     @foreach ($activityTypes as $activityType)
-                                        <option value="{{ $activityType->value }}">{{ $activityType->label() }}</option>
+                                        @if ($activityType !== \App\Enums\ActivityType::FarmMaintenance)
+                                            <option value="{{ $activityType->value }}">{{ $activityType->label() }}</option>
+                                        @endif
                                     @endforeach
                                 </select>
                             </div>

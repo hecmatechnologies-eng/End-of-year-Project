@@ -6,9 +6,15 @@
                 <p class="mt-1 text-sm text-gray-500">Animals listed by farmers in the Teso sub-region.</p>
             </div>
 
-            <a href="{{ route('listings.create') }}" class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow-sm transition hover:bg-emerald-500">
-                Sell an animal
-            </a>
+            @auth
+                <a href="{{ route('listings.create') }}" class="inline-flex items-center justify-center rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white shadow-sm transition hover:bg-emerald-500">
+                    Sell an animal
+                </a>
+            @else
+                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-md border border-emerald-600 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-widest text-emerald-700 shadow-sm transition hover:bg-emerald-50">
+                    Sign in to sell
+                </a>
+            @endauth
         </div>
     </x-slot>
 
@@ -48,10 +54,12 @@
         </form>
 
         @if ($listings->isEmpty())
-            <x-empty-state title="No livestock found" description="Try a different search or check back soon. You can also list one of your own animals for sale.">
-                <a href="{{ route('listings.create') }}" class="inline-flex items-center rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-emerald-500">
-                    Create a listing
-                </a>
+            <x-empty-state title="No livestock found" description="{{ Auth::check() ? 'Try a different search or check back soon. You can also list one of your own animals for sale.' : 'Try a different search or check back soon.' }}">
+                @auth
+                    <a href="{{ route('listings.create') }}" class="inline-flex items-center rounded-md bg-emerald-600 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-emerald-500">
+                        Create a listing
+                    </a>
+                @endauth
             </x-empty-state>
         @else
             <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">

@@ -113,4 +113,39 @@ class FarmActivityModuleTest extends TestCase
         $response->assertOk();
         $response->assertDontSee('SECRET-B-TAG');
     }
+
+    public function test_a_farmer_can_record_and_view_a_farm_maintenance_activity_without_an_animal(): void
+    {
+        $farmer = User::factory()->create();
+
+        $response = $this->actingAs($farmer)->post(route('activities.store'), [
+            'type' => ActivityType::FarmMaintenance->value,
+            'occurred_on' => now()->format('Y-m-d'),
+            'administered_by' => 'Okello Maintenance Crew',
+            'next_due_date' => now()->addMonths(2)->format('Y-m-d'),
+            'amount' => 120000,
+            'metadata' => [
+                'category' => 'Fence & Paddock Repair',
+                'location' => 'East Paddock',
+                'materials' => 'Barbed wire and treated posts',
+            ],
+            'notes' => 'Replaced broken fence posts along the eastern boundary.',
+        ]);
+
+        $response->assertRedirect(route('activities.index'));
+        $response->assertSessionHas('status');
+
+        $activity = AnimalActivity::query()->where('type', ActivityType::FarmMaintenance->value)->first();
+        $this->assertNotNull($activity);
+        $this->assertNull($activity->animal_id);
+        $this->assertSame('Fence & Paddock Repair', $activity->metadata['category']);
+        $this->assertSame('East Paddock', $activity->metadata['location']);
+
+        $ledger = $this->actingAs($farmer)->get(route('activities.index'));
+        $ledger->assertOk();
+        $ledger->assertSee('Farm-wide');
+        $ledger->assertSee('Fence &amp; Paddock Repair', false);
+        $ledger->assertSee('East Paddock');
+        $ledger->assertSee('Barbed wire and treated posts');
+    }
 }
