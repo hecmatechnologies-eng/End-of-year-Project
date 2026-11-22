@@ -35,8 +35,7 @@
                     class="block w-full rounded-lg border-gray-300 pl-10 pr-3.5 py-2.5 text-sm text-gray-900 placeholder:text-gray-400 focus:border-emerald-600 focus:ring-emerald-600 shadow-xs transition"
                 />
             </div>
-            <x-input-error :messages="$errors->get('login')" class="mt-1.5 text-xs" />
-            <x-input-error :messages="$errors->get('email')" class="mt-1.5 text-xs" />
+            <x-input-error :messages="$errors->get('login') ?: $errors->get('email')" class="mt-1.5 text-xs" />
         </div>
 
         <!-- Password (with icon prefix + visibility toggle) -->

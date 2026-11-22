@@ -68,8 +68,8 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
-                'login' => trans('auth.failed'),
+                'email' => 'Wrong email or password',
+                'login' => 'Wrong email or password',
             ]);
         }
 
